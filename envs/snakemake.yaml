@@ -1,0 +1,9 @@
+name: snakemake
+channels:
+  - bioconda
+  - conda-forge
+  - defaults
+dependencies:
+  - snakemake>=9.0,<10
+  - pandas>=2.0
+  - python>=3.11

@@ -1,0 +1,13 @@
+.snakemake/
+results/
+*.bam
+*.bai
+*.fastq.gz
+!tests/data/smoke/*.fastq.gz
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.ipynb_checkpoints/
+config/private.config
+*.log

@@ -1,0 +1,15 @@
+# Sample sheet (TSV: sample_id, fastq)
+samples: config/samples.tsv
+
+# Output directory
+outdir: results
+
+# NanoPlot
+nanoplot:
+  threads: 4
+  extra: ""
+
+# --- Production HPC paths (uncomment and fill for real runs) ---
+# host_genome: <lab_dir>/databases/GRCh38/GRCh38.fa
+# kraken2_db: <lab_dir>/databases/kraken2_standard/
+# card_db: <lab_dir>/databases/card/
