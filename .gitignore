@@ -12,3 +12,4 @@ __pycache__/
 config/private.config
 *.log
 LICENSE
+config/Duke_ONT_Samples.tsv
