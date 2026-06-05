@@ -1,0 +1,21 @@
+# Newer basecallers (Guppy >=6, Dorado) strip adapters at basecalling, making Porechop
+# redundant. chopper handles quality + length filtering only. If raw FASTQ still carries
+# adapters (older data / third-party basecalling), add a Porechop-ABI step before chopper.
+rule trim:
+    input:
+        fastq=get_fastq,
+    output:
+        trimmed="results/{sample}/trim/{sample}_trimmed.fastq.gz",
+    params:
+        min_quality=config["trim"]["min_quality"],
+        min_length=config["trim"]["min_length"],
+    threads: config["trim"]["threads"]
+    conda:
+        "../envs/trim.yaml"
+    shell:
+        "gunzip -c {input.fastq} | chopper -q {params.min_quality} -l {params.min_length} | gzip > {output.trimmed}"
+
+
+rule trim_all:
+    input:
+        expand("results/{sample}/trim/{sample}_trimmed.fastq.gz", sample=SAMPLES),

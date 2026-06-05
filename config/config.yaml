@@ -9,7 +9,24 @@ nanoplot:
   threads: 4
   extra: ""
 
-# --- Production HPC paths (uncomment and fill for real runs) ---
-# host_genome: <lab_dir>/databases/GRCh38/GRCh38.fa
+# Trimming (chopper)
+# Newer basecallers (Guppy >=6, Dorado) strip adapters at basecalling, making Porechop
+# redundant. chopper handles quality + length filtering only. If raw FASTQ still carries
+# adapters (older data), add a Porechop-ABI step before chopper.
+trim:
+  min_quality: 8
+  min_length: 200
+  threads: 4
+
+# Host read removal (minimap2 -ax map-ont + samtools -f 4)
+# Smoke test uses the committed synthetic reference so CI runs without GRCh38.
+# For real HPC runs, comment out the smoke reference and uncomment the GRCh38 path.
+host_removal:
+  reference: tests/data/refs/smoke_host.fa
+  threads: 4
+  # --- Production HPC path (uncomment for real runs) ---
+  # reference: <lab_dir>/databases/GRCh38/GRCh38.fa
+
+# --- Other production HPC paths (uncomment and fill for real runs) ---
 # kraken2_db: <lab_dir>/databases/kraken2_standard/
 # card_db: <lab_dir>/databases/card/

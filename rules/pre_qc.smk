@@ -19,3 +19,28 @@ rule nanoplot_all:
             "results/{sample}/qc/nanoplot/NanoPlot-report.html",
             sample=SAMPLES,
         ),
+
+
+rule parse_qc:
+    input:
+        nanostats="results/{sample}/qc/nanoplot/NanoStats.txt",
+        trimmed="results/{sample}/trim/{sample}_trimmed.fastq.gz",
+        clean="results/{sample}/host_removal/{sample}_host_removed.fastq.gz",
+    output:
+        summary="results/{sample}/qc/qc_summary.tsv",
+    conda:
+        "../envs/qc.yaml"
+    shell:
+        """
+        python scripts/parse_qc.py \
+            --nanostats {input.nanostats} \
+            --trimmed {input.trimmed} \
+            --clean {input.clean} \
+            --sample-id {wildcards.sample} \
+            --output {output.summary}
+        """
+
+
+rule parse_qc_all:
+    input:
+        expand("results/{sample}/qc/qc_summary.tsv", sample=SAMPLES),
