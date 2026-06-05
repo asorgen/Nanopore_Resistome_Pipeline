@@ -3,6 +3,8 @@ results/
 *.bam
 *.bai
 *.fastq.gz
+*.out
+*.err
 !tests/data/smoke/*.fastq.gz
 __pycache__/
 *.pyc

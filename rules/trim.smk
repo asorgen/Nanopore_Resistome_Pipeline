@@ -11,8 +11,8 @@ rule trim:
         min_length=config["trim"]["min_length"],
     threads: config["trim"]["threads"]
     resources:
-        mem_mb=8000,
-        runtime=60,
+        mem_mb=65536,
+        runtime=240,
     conda:
         "../envs/trim.yaml"
     shell:
