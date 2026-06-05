@@ -10,6 +10,9 @@ rule trim:
         min_quality=config["trim"]["min_quality"],
         min_length=config["trim"]["min_length"],
     threads: config["trim"]["threads"]
+    resources:
+        mem_mb=8000,
+        runtime=60,
     conda:
         "../envs/trim.yaml"
     shell:

@@ -8,6 +8,9 @@ rule host_removal:
     output:
         clean="results/{sample}/host_removal/{sample}_host_removed.fastq.gz",
     threads: config["host_removal"]["threads"]
+    resources:
+        mem_mb=32000,
+        runtime=240,
     conda:
         "../envs/host_removal.yaml"
     shell:

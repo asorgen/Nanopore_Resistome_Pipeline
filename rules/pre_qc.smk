@@ -7,6 +7,9 @@ rule nanoplot:
     params:
         outdir="results/{sample}/qc/nanoplot",
     threads: config["nanoplot"]["threads"]
+    resources:
+        mem_mb=16000,
+        runtime=120,
     conda:
         "../envs/qc.yaml"
     shell:

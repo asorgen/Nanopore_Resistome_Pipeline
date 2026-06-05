@@ -13,3 +13,4 @@ config/private.config
 *.log
 LICENSE
 config/Duke_ONT_Samples.tsv
+config/config.hpc.yaml
