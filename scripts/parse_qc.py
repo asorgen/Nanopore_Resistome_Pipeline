@@ -48,6 +48,7 @@ def main():
     raw_reads = stats.get("raw_reads", 0)
     host_reads_removed = trimmed_reads - clean_reads
     pct_reads_kept = round(trimmed_reads / raw_reads * 100, 2) if raw_reads > 0 else 0.0
+    pct_host_removed = round(host_reads_removed / trimmed_reads * 100, 2) if trimmed_reads > 0 else 0.0
 
     row = {
         "sample_id": args.sample_id,
@@ -58,11 +59,12 @@ def main():
         "pct_reads_kept": pct_reads_kept,
         "host_reads_removed": host_reads_removed,
         "clean_reads": clean_reads,
+        "pct_host_removed": pct_host_removed,
     }
 
     fieldnames = [
         "sample_id", "raw_reads", "median_quality_pre", "median_length_pre",
-        "trimmed_reads", "pct_reads_kept", "host_reads_removed", "clean_reads",
+        "trimmed_reads", "pct_reads_kept", "host_reads_removed", "clean_reads", "pct_host_removed",
     ]
     with open(args.output, "w", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=fieldnames, delimiter="\t")
