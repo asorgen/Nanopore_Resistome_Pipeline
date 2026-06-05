@@ -2,14 +2,16 @@
 
 ## Snakemake Version and Environment
 
-- **Snakemake version**: ≥9.0, <10 (pinned in `envs/snakemake.yaml`)
-- **Conda environment**: `snakemake` — must be created from `envs/snakemake.yaml` if it doesn't exist
-- **SLURM executor**: requires `snakemake-executor-plugin-slurm` (pip-installed into the snakemake env)
+- **Snakemake version**: 9.22.0 (spec: ≥9.0, <10; pinned in `envs/snakemake.yaml`)
+- **Conda environment**: `snakemake` — created 2026-06-05, lives in `~/miniforge3/envs/snakemake`
+- **SLURM executor**: `snakemake-executor-plugin-slurm` 2.7.1 (pip-installed into the snakemake env)
 
 ### First-time setup (if env doesn't exist)
 
+**Note**: `mamba` is broken on this HPC (import error due to conda/mamba version mismatch). Use `conda` instead.
+
 ```bash
-mamba env create -f envs/snakemake.yaml
+conda env create -f envs/snakemake.yaml
 conda activate snakemake
 pip install snakemake-executor-plugin-slurm
 ```
