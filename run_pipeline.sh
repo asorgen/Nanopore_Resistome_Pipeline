@@ -1,20 +1,16 @@
 #!/bin/bash
-#SBATCH --job-name=snakemake_ont
-#SBATCH --output=logs/snakemake_%j.out
-#SBATCH --error=logs/snakemake_%j.err
-#SBATCH --time=72:00:00
-#SBATCH --mem=8G
-#SBATCH --cpus-per-task=2
-#SBATCH --partition=Orion
-#SBATCH --mail-type=FAIL
-#SBATCH --mail-user=user@example.edu
+# Run from the Nanopore_Resistome_Pipeline directory on the login node.
+# Usage: bash run_pipeline.sh
+# Snakemake runs in the background (nohup); logs go to logs/snakemake.out and logs/snakemake.err.
+
+set -euo pipefail
+
+mkdir -p logs
 
 source ~/miniforge3/etc/profile.d/conda.sh
 conda activate snakemake
 
-cd <project_dir>/HCT_Gut_Resistome_Study/Nanopore_Resistome_Pipeline
-
-snakemake \
+nohup snakemake \
     --executor slurm \
     --slurm-jobname-prefix ont \
     --use-conda \
@@ -23,4 +19,7 @@ snakemake \
     --jobs 14 \
     --default-resources mem_mb=4000 runtime=30 \
     --latency-wait 60 \
-    --rerun-incomplete
+    --rerun-incomplete \
+    > logs/snakemake.out 2> logs/snakemake.err &
+
+echo "Snakemake started (PID $!). Logs: logs/snakemake.out / logs/snakemake.err"
