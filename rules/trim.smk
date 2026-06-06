@@ -6,17 +6,18 @@ rule trim:
         fastq=get_fastq,
     output:
         trimmed="results/{sample}/trim/{sample}_trimmed.fastq.gz",
+        flag=touch("results/{sample}/trim/.done"),
     params:
         min_quality=config["trim"]["min_quality"],
         min_length=config["trim"]["min_length"],
     threads: config["trim"]["threads"]
     resources:
-        mem_mb=65536,
-        runtime=240,
+        mem_mb=256 * 1024,
+        runtime=12 * 60,
     conda:
         "../envs/trim.yaml"
     shell:
-        "gunzip -c {input.fastq} | chopper -q {params.min_quality} -l {params.min_length} | gzip > {output.trimmed}"
+        "chopper -i {input.fastq} -q {params.min_quality} -l {params.min_length} -t {threads} | gzip > {output.trimmed}"
 
 
 rule trim_all:

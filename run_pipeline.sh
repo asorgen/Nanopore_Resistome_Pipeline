@@ -19,7 +19,6 @@ nohup snakemake \
     --jobs 14 \
     --default-resources mem_mb=4000 runtime=30 \
     --latency-wait 60 \
-    --rerun-incomplete \
     > logs/snakemake.out 2> logs/snakemake.err &
 
 echo "Snakemake started (PID $!). Logs: logs/snakemake.out / logs/snakemake.err"

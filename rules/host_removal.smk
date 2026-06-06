@@ -7,6 +7,7 @@ rule host_removal:
         ref=config["host_removal"]["reference"],
     output:
         clean="results/{sample}/host_removal/{sample}_host_removed.fastq.gz",
+        flag=touch("results/{sample}/host_removal/.done"),
     threads: config["host_removal"]["threads"]
     resources:
         mem_mb=131072,

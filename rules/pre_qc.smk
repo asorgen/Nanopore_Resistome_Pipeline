@@ -4,12 +4,13 @@ rule nanoplot:
     output:
         report="results/{sample}/qc/nanoplot/NanoPlot-report.html",
         summary="results/{sample}/qc/nanoplot/NanoStats.txt",
+        flag=touch("results/{sample}/qc/nanoplot/.done"),
     params:
         outdir="results/{sample}/qc/nanoplot",
     threads: config["nanoplot"]["threads"]
     resources:
         mem_mb=16000,
-        runtime=120,
+        runtime=8 * 60,
     conda:
         "../envs/qc.yaml"
     shell:
@@ -31,6 +32,7 @@ rule parse_qc:
         clean="results/{sample}/host_removal/{sample}_host_removed.fastq.gz",
     output:
         summary="results/{sample}/qc/qc_summary.tsv",
+        flag=touch("results/{sample}/qc/.done"),
     conda:
         "../envs/qc.yaml"
     shell:
