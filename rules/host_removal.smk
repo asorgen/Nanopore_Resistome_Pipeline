@@ -11,7 +11,7 @@ rule host_removal:
     threads: config["host_removal"]["threads"]
     resources:
         mem_mb=131072,
-        runtime=480,
+        runtime=1440,
     conda:
         "../envs/host_removal.yaml"
     shell:

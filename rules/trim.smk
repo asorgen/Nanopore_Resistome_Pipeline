@@ -12,12 +12,12 @@ rule trim:
         min_length=config["trim"]["min_length"],
     threads: config["trim"]["threads"]
     resources:
-        mem_mb=256 * 1024,
+        mem_mb=64000,
         runtime=12 * 60,
     conda:
         "../envs/trim.yaml"
     shell:
-        "chopper -i {input.fastq} -q {params.min_quality} -l {params.min_length} -t {threads} | gzip > {output.trimmed}"
+        "gunzip -c {input.fastq} | chopper -q {params.min_quality} -l {params.min_length} -t {threads} | gzip > {output.trimmed}"
 
 
 rule trim_all:
