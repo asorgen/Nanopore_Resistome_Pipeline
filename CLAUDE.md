@@ -46,10 +46,54 @@ This uses `config/config.yaml` which points to `config/samples.tsv` (smoke test 
 ### HPC / SLURM production run
 
 ```bash
-sbatch run_pipeline.sh
+bash run_pipeline.sh
 ```
 
-`run_pipeline.sh` submits a head job that launches Snakemake with `--executor slurm`. Each rule is then submitted as its own SLURM job. See step 5 in the TaskNote for the script contents.
+Run as a plain background process (`nohup ... &`), **not** via `sbatch` — the SLURM executor plugin warns against launching Snakemake from inside a SLURM job. The head process is light enough to run on the login node and survives disconnect via `nohup`; each rule is then submitted as its own separate SLURM job. Logs land in `logs/snakemake.out` / `logs/snakemake.err`. See step 5 and the 2026-06-05 (session 5) entry in the TaskNote for background.
+
+---
+
+## Debugging Failed Jobs
+
+When a job fails, `logs/snakemake.err` names the rule/sample and points to a per-job log at
+`.snakemake/slurm_logs/rule_<name>/<sample>/<jobid>.log`. That log has the real shell command,
+a process-accounting line (which sub-process actually died vs. which just saw "Broken pipe" as
+a downstream symptom), and any SLURM-level message (`oom_kill`, `DUE TO TIME LIMIT`).
+
+**Always follow up with `sacct`** — the log tells you *that* it failed; this tells you *by how much*:
+
+```bash
+sacct -j <jobid> --format=JobID,JobName,MaxRSS,Elapsed,State,ExitCode
+```
+
+| State / ExitCode | Meaning |
+|---|---|
+| `OUT_OF_ME+` / `0:125` | OOM-killed — compare `MaxRSS` to `mem_mb` |
+| `TIMEOUT` / `CANCELLED ... DUE TO TIME LIMIT` | exceeded `runtime` |
+| `COMPLETED` / `0:0` | actually succeeded (Snakemake's own bookkeeping can still flag it as incomplete — see below) |
+
+**Pull the same numbers for every failed job, not just one — the pattern across jobs is the diagnosis:**
+- `MaxRSS` scales with input size → genuine sizing problem; raise `mem_mb`/`runtime` and move on.
+- `MaxRSS` converges on whatever the *cap* happened to be, regardless of input size, and the
+  job dies early relative to its expected total runtime → **not** a sizing problem — something
+  is growing unbounded (e.g. a fast producer stage backing up into a slow consumer in a shell
+  pipe). Raising `mem_mb` here just buys a later, costlier failure at the new ceiling. Reread
+  the `shell:` pipeline, identify which stage is slowest, and check whether a sibling rule with
+  a similar pipe *doesn't* fail the same way — that contrast usually pinpoints the bottleneck.
+  (Real example: `trim`'s `chopper -t 4 | gzip` backed up in memory because 4-threaded `chopper`
+  outpaces single-threaded `gzip`; `host_removal`'s `minimap2 | samtools | gzip` never showed
+  this because `minimap2` is the slow stage there. Fix was `gzip` → `pigz -p {threads}`.)
+
+**`IncompleteFilesException` on resubmit**: if a prior run crashed mid-stream, Snakemake may
+flag outputs as "incomplete" even though the job actually finished (`sacct` shows `COMPLETED`/`0:0`,
+`.done` flag present, output is valid-sized). Don't reach for `--rerun-incomplete` — it wastes
+compute re-running multi-hour jobs. Verify via `sacct` + `.done` flags, then clear just those
+files with `snakemake --cleanup-metadata <output paths> --configfile config/config.hpc.yaml`.
+
+**Editing a rule's `shell:` after some jobs already completed**: default `--rerun-triggers`
+includes `code`, so Snakemake will want to re-run *every* job for that rule — including
+already-finished ones — once the shell text changes. Pass
+`--rerun-triggers mtime input software-env params` (omitting `code`) to avoid that.
 
 ---
 

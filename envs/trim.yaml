@@ -3,3 +3,4 @@ channels:
   - conda-forge
 dependencies:
   - chopper>=0.7.0
+  - pigz

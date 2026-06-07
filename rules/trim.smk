@@ -12,12 +12,16 @@ rule trim:
         min_length=config["trim"]["min_length"],
     threads: config["trim"]["threads"]
     resources:
-        mem_mb=64000,
+        mem_mb=80000,
         runtime=12 * 60,
     conda:
         "../envs/trim.yaml"
     shell:
-        "gunzip -c {input.fastq} | chopper -q {params.min_quality} -l {params.min_length} -t {threads} | gzip > {output.trimmed}"
+        # gzip is single-threaded and can't keep up with chopper's filtered-read output rate;
+        # the resulting backlog accumulates in memory and grows unbounded (observed climbing
+        # linearly past 64 GB before being OOM-killed). pigz -p matches chopper's thread count
+        # so compression keeps pace and the backlog stays bounded.
+        "gunzip -c {input.fastq} | chopper -q {params.min_quality} -l {params.min_length} -t {threads} | pigz -p {threads} > {output.trimmed}"
 
 
 rule trim_all:

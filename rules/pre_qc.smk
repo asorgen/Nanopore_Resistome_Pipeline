@@ -33,6 +33,13 @@ rule parse_qc:
     output:
         summary="results/{sample}/qc/qc_summary.tsv",
         flag=touch("results/{sample}/qc/.done"),
+    resources:
+        # Falls back to --default-resources (mem_mb=4000 runtime=30) without this block.
+        # parse_qc.py line-counts both trimmed and host-removed gzipped FASTQs (up to ~117 GB
+        # compressed each) via Python's gzip module — observed TIMEOUT at 30 min on the largest
+        # samples (D00001D54, D00002D15, D00002D29), with MaxRSS approaching the 4 GB default cap.
+        mem_mb=16000,
+        runtime=360,
     conda:
         "../envs/qc.yaml"
     shell:
