@@ -27,6 +27,19 @@ host_removal:
   # --- Production HPC path (uncomment for real runs) ---
   # reference: <lab_dir>/databases/GRCh38/GRCh38.fa
 
+# Taxonomic classification (Kraken2 + Bracken + Krona)
+# Smoke test: the standard Kraken2 database (PlusPF-8, ~8 GB minimum) is too large to
+# bundle or run on a free CI runner. kraken2_db is left blank here — the taxonomy rules
+# are validated via `--dry-run` only. For real HPC runs, set kraken2_db in
+# config.hpc.yaml. See README for this known CI limitation.
+taxonomy:
+  kraken2_db: ""
+  # bracken_read_length is a short-read Bracken parameter (fixed-length kmer
+  # distribution). HCT ONT reads are long (median ~3-4 kb post-trim); 150 matches the
+  # longest kmer distribution available in our Kraken2 database. See METHODS.md.
+  bracken_read_length: 150
+  bracken_level: S
+  threads: 8
+
 # --- Other production HPC paths (uncomment and fill for real runs) ---
-# kraken2_db: <lab_dir>/databases/kraken2_standard/
 # card_db: <lab_dir>/databases/card/

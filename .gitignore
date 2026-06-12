@@ -6,6 +6,7 @@ results/
 *.out
 *.err
 !tests/data/smoke/*.fastq.gz
+!tests/data/fixtures/*.bracken.out
 __pycache__/
 *.pyc
 .pytest_cache/

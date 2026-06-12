@@ -106,6 +106,7 @@ already-finished ones — once the shell text changes. Pass
 | `samples` | `config/samples.tsv` | `config/Duke_ONT_Samples.tsv` |
 | `host_removal.reference` | `tests/data/refs/smoke_host.fa` | GRCh38.p14.fa (full HPC path — see file) |
 | `host_removal.threads` | 4 | 8 |
+| `taxonomy.kraken2_db` | `""` (dry-run only — DB too large for CI) | HPC Kraken2 database (full HPC path — see file) |
 
 Snakemake merges configfiles — `config.hpc.yaml` overrides only the keys it specifies. The SLURM wrapper (`run_pipeline.sh`) passes both:
 
@@ -130,15 +131,21 @@ Nanopore_Resistome_Pipeline/
 │   ├── common.smk          # pandas sample loading; SAMPLES list; get_fastq()
 │   ├── pre_qc.smk          # nanoplot + parse_qc (QC sink rule)
 │   ├── trim.smk            # chopper quality/length filter
-│   └── host_removal.smk    # minimap2 map-ont → samtools -f 4 → gzip
+│   ├── host_removal.smk    # minimap2 map-ont → samtools -f 4 → gzip
+│   └── taxonomy.smk        # kraken2 → bracken → krona; merge_kraken_reports
 ├── scripts/
-│   └── parse_qc.py         # parses NanoStats.txt + counts reads in trimmed/clean FASTQs
+│   ├── parse_qc.py             # parses NanoStats.txt + counts reads in trimmed/clean FASTQs
+│   └── merge_kraken_reports.py # per-sample Bracken .bracken.out -> species x sample TSV
 ├── envs/                   # per-rule conda env specs
 │   ├── snakemake.yaml      # Snakemake >=9, <10 — the head environment
 │   ├── qc.yaml             # NanoPlot, python
 │   ├── trim.yaml           # chopper
-│   └── host_removal.yaml   # minimap2, samtools
-└── tests/data/             # smoke-test data (synthetic reads + synthetic host ref)
+│   ├── host_removal.yaml   # minimap2, samtools
+│   └── taxonomy.yaml       # kraken2, bracken, krona, krakentools, pandas
+└── tests/
+    ├── data/               # smoke-test data (synthetic reads + synthetic host ref)
+    │   └── fixtures/       # tiny .bracken.out files for merge_kraken_reports tests
+    └── test_merge_kraken.py
 ```
 
 ---

@@ -1,0 +1,9 @@
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  - kraken2>=2.1.3
+  - bracken>=2.9
+  - krona>=2.8.1
+  - krakentools>=1.2  # provides kreport2krona.py, used to feed ktImportText
+  - pandas
