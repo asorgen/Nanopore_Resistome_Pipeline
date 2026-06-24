@@ -59,8 +59,15 @@ def assembled_samples():
     return keep
 
 
+# Targets the checkpoint's own directory output (always created, even on a
+# failed/empty assembly) over the static SAMPLES list -- NOT assembled_samples().
+# assembled_samples() requires every checkpoint to have already run before it can
+# return anything, so routing this rule through it serializes all 14 metaFlye
+# jobs (Snakemake can only discover one missing checkpoint at a time inside that
+# loop). Targeting the directory directly lets Snakemake schedule all 14
+# checkpoint jobs in parallel; assembled_samples() is still used downstream
+# (evaluate_all, assembly_summary, cleanup_assembly_all) where filtering out
+# failed assemblies is actually required.
 rule assemble_all:
     input:
-        lambda wildcards: expand(
-            "results/{sample}/assembly/assembly.fasta", sample=assembled_samples()
-        ),
+        expand("results/{sample}/assembly", sample=SAMPLES),
