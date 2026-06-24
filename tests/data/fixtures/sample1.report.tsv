@@ -1,0 +1,15 @@
+Assembly	sample1
+# contigs (>= 0 bp)	120
+# contigs (>= 1000 bp)	45
+# contigs (>= 5000 bp)	12
+Total length (>= 0 bp)	2650000
+Total length (>= 1000 bp)	2510000
+# contigs	45
+Largest contig	125000
+Total length	2500000
+GC (%)	45.20
+N50	85000
+N75	32000
+L50	8
+L75	15
+# N's per 100 kbp	0.00
