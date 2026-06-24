@@ -1,0 +1,66 @@
+from pathlib import Path
+
+
+# metaFlye can legitimately fail or emit no contigs on very low-biomass
+# post-host-removal samples (a real, recurring failure mode in the HCT bash
+# pipeline). `|| true` lets this rule finish instead of crashing the whole
+# Snakemake run; the checkpoint below is what lets downstream rules detect a
+# missing assembly.fasta and skip the sample gracefully instead of failing on
+# a file-not-found.
+checkpoint assemble:
+    input:
+        clean="results/{sample}/host_removal/{sample}_host_removed.fastq.gz",
+    output:
+        outdir=directory("results/{sample}/assembly"),
+    params:
+        min_overlap=config["assembly"]["min_overlap"],
+        extra=config["assembly"]["extra"],
+    threads: config["assembly"]["threads"]
+    resources:
+        mem_mb=131072,
+        runtime=2880,
+    conda:
+        "../envs/assembly.yaml"
+    shell:
+        # --nano-raw: input is raw (non-Q20) ONT reads post host-removal, not the
+        # higher-accuracy basecaller output --nano-hq expects. --meta enables
+        # metaFlye's uneven-coverage metagenome mode. --genome-size is left unset:
+        # metaFlye estimates per-component coverage on its own in --meta mode and
+        # doesn't need a target genome size.
+        "flye --nano-raw {input.clean} --out-dir {output.outdir} --meta "
+        "--min-overlap {params.min_overlap} -t {threads} {params.extra} || true"
+
+
+def assembly_fasta(wildcards):
+    """Resolve assembly.fasta from the `assemble` checkpoint for one sample.
+
+    Going through checkpoints.assemble.get() (rather than a plain f-string path)
+    is what makes this a real checkpoint dependency: Snakemake waits for assemble
+    to finish for this sample, then re-evaluates the DAG before deciding whether
+    downstream rules run at all.
+    """
+    outdir = checkpoints.assemble.get(sample=wildcards.sample).output.outdir
+    return f"{outdir}/assembly.fasta"
+
+
+def assembled_samples():
+    """Samples where metaFlye produced a non-empty assembly.fasta.
+
+    Excluding failed/empty assemblies here is what lets assemble_all,
+    evaluate_all, and kraken2_assembly_all skip those samples gracefully
+    instead of every downstream rule crashing on a missing file.
+    """
+    keep = []
+    for sample in SAMPLES:
+        outdir = checkpoints.assemble.get(sample=sample).output.outdir
+        fasta = Path(outdir) / "assembly.fasta"
+        if fasta.exists() and fasta.stat().st_size > 0:
+            keep.append(sample)
+    return keep
+
+
+rule assemble_all:
+    input:
+        lambda wildcards: expand(
+            "results/{sample}/assembly/assembly.fasta", sample=assembled_samples()
+        ),

@@ -87,8 +87,42 @@ rule merge_kraken_reports:
         "python scripts/merge_kraken_reports.py --input {input.bracken} --output {output.matrix}"
 
 
+# Assembly-level Kraken2 classification -- the second kraken2 sub-rule carried
+# forward from Week 4 (see rules/taxonomy.smk history), now that rules/assemble.smk
+# defines {sample}_final_assembly.fasta. No --gzip-compressed flag here: unlike the
+# ONT-reads kraken2 rule above, the input is an uncompressed FASTA, not .fastq.gz.
+# Only samples that passed assembled_samples() (rules/assemble.smk) get this rule,
+# so assemblies that failed or produced no contigs are skipped rather than crashing.
+rule kraken2_assembly:
+    input:
+        assembly="results/{sample}/evaluate/{sample}_final_assembly.fasta",
+    output:
+        kreport="results/{sample}/taxonomy/{sample}_assembly.kreport",
+        flag=touch("results/{sample}/taxonomy/.kraken2_assembly.done"),
+    params:
+        db=config["taxonomy"]["kraken2_db"],
+    threads: config["taxonomy"]["threads"]
+    resources:
+        mem_mb=98304,
+        runtime=60,
+    conda:
+        "../envs/taxonomy.yaml"
+    shell:
+        "kraken2 --use-names --db {params.db} --threads {threads} "
+        "--output - --report {output.kreport} {input.assembly}"
+
+
+rule kraken2_assembly_all:
+    input:
+        lambda wildcards: expand(
+            "results/{sample}/taxonomy/{sample}_assembly.kreport",
+            sample=assembled_samples(),
+        ),
+
+
 rule taxonomy_all:
     input:
         rules.bracken_all.input,
         rules.krona_all.input,
         rules.merge_kraken_reports.output,
+        rules.kraken2_assembly_all.input,
