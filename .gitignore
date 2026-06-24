@@ -1,19 +1,66 @@
+# ----- Environment files ----- #
+__pycache__/
+LICENSE
+
+# ----- Hidden files/directories ----- #
+.ipynb_checkpoints/
+.DS_Store
 .snakemake/
-results/
+.pytest_cache/
+
+
+# ----- File extensions ----- #
 *.bam
 *.bai
 *.fastq.gz
 *.out
 *.err
-!tests/data/smoke/*.fastq.gz
-!tests/data/fixtures/*.bracken.out
-__pycache__/
-*.pyc
-.pytest_cache/
-.DS_Store
-.ipynb_checkpoints/
-config/private.config
 *.log
-LICENSE
+*.pyc
+*.done
+.snakemake_timestamp
+
+# ----- Real data files ----- #
 config/Duke_ONT_Samples.tsv
 config/config.hpc.yaml
+config/private.config
+results/*
+
+# ----- Test data files ----- #
+!tests/data/smoke/*.fastq.gz
+!tests/data/fixtures/*.bracken.out
+
+
+# ----- Smoke-test demo results -----
+# Public, safe-to-commit evidence that the pipeline actually runs end-to-end.
+# Real per-patient results elsewhere under results/ stay gitignored above.
+# metaFlye's internal stage dirs (00-assembly/ .. 40-polishing/) and QUAST's
+# PDF/tex/icarus extras are scratch/working data, not a result -- excluded on
+# purpose to keep the repo from bloating with duplicate intermediate FASTAs.
+!results/smoke_test/
+results/smoke_test/*
+!results/smoke_test/qc/
+!results/smoke_test/assembly/
+!results/smoke_test/evaluate/
+!results/smoke_test/taxonomy/
+!results/smoke_test/host_removal/
+
+!results/smoke_test/qc/nanoplot/*.log
+
+!results/smoke_test/host_removal/smoke_test_host_removed.fastq.gz
+
+# results/smoke_test/assembly/*
+# !results/smoke_test/assembly/assembly.fasta
+# !results/smoke_test/assembly/assembly_info.txt
+
+# results/smoke_test/evaluate/*
+# !results/smoke_test/evaluate/report.tsv
+# !results/smoke_test/evaluate/report.html
+# !results/smoke_test/evaluate/smoke_test_final_assembly.fasta
+!results/smoke_test/evaluate/*.log
+
+results/smoke_test/taxonomy/*
+!results/smoke_test/taxonomy/smoke_test.kreport
+!results/smoke_test/taxonomy/smoke_test_assembly.kreport
+!results/smoke_test/taxonomy/smoke_test.bracken.out
+!results/smoke_test/taxonomy/kronagram.html
