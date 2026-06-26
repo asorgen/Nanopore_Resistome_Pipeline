@@ -17,7 +17,16 @@ checkpoint assemble:
         extra=config["assembly"]["extra"],
     threads: config["assembly"]["threads"]
     resources:
-        mem_mb=131072,
+        # 128GB (131072) OOM-killed 8/14 real samples; raised to 256GB (262144),
+        # which fixed the smallest of those (73GB compressed input, D00001D54)
+        # but 256GB *also* OOM-killed the remaining 7 (125-159GB compressed) --
+        # MaxRSS converged at exactly the new cap again, still a clean size
+        # correlation, not unbounded growth. Rough linear extrapolation from the
+        # 73GB-succeeds-at-256GB / 125-159GB-fails-at-256GB boundary puts the
+        # largest samples' real need around 450-600GB; raised to 600GB. Orion
+        # str-c5x/c6x nodes have 1.5TB RAM, so this comfortably fits a single
+        # node (confirmed via `sinfo -N` before raising).
+        mem_mb=600000,
         runtime=2880,
     conda:
         "../envs/assembly.yaml"
