@@ -26,8 +26,16 @@ checkpoint assemble:
         # largest samples' real need around 450-600GB; raised to 600GB. Orion
         # str-c5x/c6x nodes have 1.5TB RAM, so this comfortably fits a single
         # node (confirmed via `sinfo -N` before raising).
-        mem_mb=600000,
-        runtime=2880,
+        #
+        # 600GB/48h round: 2 of 9 in-flight jobs completed (D00001D54 in 36.6h
+        # at 92.7% of 256GB; D00002D29 in 41.5h at 69.9% of 600GB) -- runtime is
+        # the binding constraint for large metaFlye --meta assemblies, not just
+        # memory, and doesn't track cleanly with input size (a 97GB sample
+        # timed out while a 125GB sample finished). 7 samples hit the 48h
+        # (runtime=2880) cap; 2 of those were also close to their mem cap
+        # (94.5%/95.6% of 600GB) so raised mem_mb too, not just runtime.
+        mem_mb=700000,
+        runtime=5760,
     conda:
         "../envs/assembly.yaml"
     shell:
