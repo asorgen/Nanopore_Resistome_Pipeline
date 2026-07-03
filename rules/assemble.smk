@@ -34,8 +34,17 @@ checkpoint assemble:
         # timed out while a 125GB sample finished). 7 samples hit the 48h
         # (runtime=2880) cap; 2 of those were also close to their mem cap
         # (94.5%/95.6% of 600GB) so raised mem_mb too, not just runtime.
+        #
+        # 700GB/96h round: 13/14 samples completed cleanly, several larger than
+        # D00001D28 (e.g. D00002D22, 148GB compressed vs D00001D28's 145GB,
+        # finished in 80.8h) -- confirming again that runtime tracks per-sample
+        # assembly complexity, not input size. D00001D28 alone timed out a
+        # *second* time at 96h with MaxRSS a stable 576GB (82.3% of the 700GB
+        # cap, same as its earlier check) -- a genuine complexity outlier, not
+        # a sizing problem on either axis. Raised runtime only (memory has
+        # comfortable headroom) to 144h for this last remaining sample.
         mem_mb=700000,
-        runtime=5760,
+        runtime=8640,
     conda:
         "../envs/assembly.yaml"
     shell:
