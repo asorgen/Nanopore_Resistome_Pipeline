@@ -44,6 +44,8 @@ results/smoke_test/*
 !results/smoke_test/evaluate/
 !results/smoke_test/taxonomy/
 !results/smoke_test/host_removal/
+!results/smoke_test/amr_nt/
+!results/smoke_test/amr_aa/
 
 !results/smoke_test/qc/nanoplot/*.log
 
@@ -64,3 +66,16 @@ results/smoke_test/taxonomy/*
 !results/smoke_test/taxonomy/smoke_test_assembly.kreport
 !results/smoke_test/taxonomy/smoke_test.bracken.out
 !results/smoke_test/taxonomy/kronagram.html
+
+# RGI's --local mode writes a full local copy of the CARD BLAST/DIAMOND reference
+# (localDB/, ~55 MB per track) into the run directory -- reference data, not a
+# result, excluded for the same reason as metaFlye's stage dirs above. Prodigal's
+# predicted-protein FASTAs and RGI's verbose .rgi.json are intermediates the tabular
+# .rgi.txt already summarizes; only the two tools' actual per-sample reports are kept.
+results/smoke_test/amr_nt/*
+!results/smoke_test/amr_nt/smoke_test.amrfinder.tsv
+!results/smoke_test/amr_nt/smoke_test.rgi.txt
+
+results/smoke_test/amr_aa/*
+!results/smoke_test/amr_aa/smoke_test.amrfinder.tsv
+!results/smoke_test/amr_aa/smoke_test.rgi.txt
