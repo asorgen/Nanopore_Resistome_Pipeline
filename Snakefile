@@ -7,6 +7,8 @@ include: "rules/host_removal.smk"
 include: "rules/assemble.smk"
 include: "rules/evaluate.smk"
 include: "rules/taxonomy.smk"
+include: "rules/amr_nt.smk"
+include: "rules/amr_aa.smk"
 
 
 rule all:
@@ -16,3 +18,5 @@ rule all:
         rules.assemble_all.input,
         rules.evaluate_all.input,
         rules.taxonomy_all.input,
+        rules.amr_nt_all.input,
+        rules.amr_aa_all.input,

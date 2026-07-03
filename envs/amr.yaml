@@ -1,0 +1,9 @@
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  - ncbi-amrfinderplus>=4.0
+  - rgi>=6.0
+  - prodigal>=2.6
+  - pandas
+  - numpy

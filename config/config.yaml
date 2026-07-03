@@ -65,5 +65,16 @@ assembly:
   # always kept. Set to false to keep everything for debugging a specific assembly.
   cleanup_intermediates: true
 
-# --- Other production HPC paths (uncomment and fill for real runs) ---
-# card_db: <lab_dir>/databases/card/
+# AMR gene annotation (AMRFinder+ + RGI, nucleotide-level on the assembly and
+# protein-level via Prodigal -- see rules/amr_nt.smk, rules/amr_aa.smk).
+# AMRFinder+ auto-locates its bundled database (installed via envs/amr.yaml; run
+# `amrfinder -u` once per env to download/update it), so no path is needed here.
+# RGI needs an explicit CARD database directory containing card.json and the
+# matching card_database_v4.0.1.fasta (used with --local -- see rgi_nt/rgi_aa
+# comments for why: a plain `rgi load` without --local can silently return 0 ARGs
+# if the shared package's protein reference is stale relative to card.json).
+# Left blank for the smoke test; validated via --dry-run only. Set card_db in
+# config.hpc.yaml for real runs.
+amr:
+  threads: 8
+  card_db: ""

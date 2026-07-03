@@ -1,5 +1,6 @@
 rule nanoplot:
     input:
+        # get_fastq defined in common.smk
         fastq=get_fastq,
     output:
         report="results/{sample}/qc/nanoplot/NanoPlot-report.html",

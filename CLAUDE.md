@@ -132,20 +132,31 @@ Nanopore_Resistome_Pipeline/
 │   ├── pre_qc.smk          # nanoplot + parse_qc (QC sink rule)
 │   ├── trim.smk            # chopper quality/length filter
 │   ├── host_removal.smk    # minimap2 map-ont → samtools -f 4 → gzip
-│   └── taxonomy.smk        # kraken2 → bracken → krona; merge_kraken_reports
+│   ├── assemble.smk        # metaFlye --meta (checkpoint) + assembled_samples()
+│   ├── evaluate.smk        # QUAST + contig-length filter → {sample}_final_assembly.fasta
+│   ├── taxonomy.smk        # kraken2 → bracken → krona; merge_kraken_reports
+│   ├── amr_nt.smk          # AMRFinder+ (-n) + RGI (-t contig) directly on the assembly
+│   └── amr_aa.smk          # Prodigal -p meta → AMRFinder+ (-p) + RGI (-t protein)
 ├── scripts/
 │   ├── parse_qc.py             # parses NanoStats.txt + counts reads in trimmed/clean FASTQs
-│   └── merge_kraken_reports.py # per-sample Bracken .bracken.out -> species x sample TSV
+│   ├── merge_kraken_reports.py # per-sample Bracken .bracken.out -> species x sample TSV
+│   ├── assembly_summary.py     # per-sample QUAST report.tsv -> aggregated assembly summary TSV
+│   └── merge_amr.py            # per-sample AMRFinder+/RGI outputs -> gene x sample matrix +
+│                                # same-locus tool-disagreement report (see file docstring)
 ├── envs/                   # per-rule conda env specs
 │   ├── snakemake.yaml      # Snakemake >=9, <10 — the head environment
 │   ├── qc.yaml             # NanoPlot, python
 │   ├── trim.yaml           # chopper
 │   ├── host_removal.yaml   # minimap2, samtools
-│   └── taxonomy.yaml       # kraken2, bracken, krona, krakentools, pandas
+│   ├── assembly.yaml       # flye, quast, bbmap (reformat.sh), pandas
+│   ├── taxonomy.yaml       # kraken2, bracken, krona, krakentools, pandas
+│   └── amr.yaml             # ncbi-amrfinderplus, rgi, prodigal, pandas, numpy
 └── tests/
     ├── data/               # smoke-test data (synthetic reads + synthetic host ref)
-    │   └── fixtures/       # tiny .bracken.out files for merge_kraken_reports tests
-    └── test_merge_kraken.py
+    │   └── fixtures/       # tiny per-sample tool-output fixtures for merge_*.py tests
+    ├── test_merge_kraken.py
+    ├── test_assembly_summary.py
+    └── test_merge_amr.py
 ```
 
 ---
@@ -170,4 +181,4 @@ Nanopore_Resistome_Pipeline/
 
 ## HCT Study Context
 
-This pipeline processes ONT long-read FASTQ files for the HCT Gut Resistome Study (Duke cohort, 14 samples). It is a Snakemake refactor of the bash pipeline at `HCT_Gut_Resistome_Sequence_Processing/`. Output feeds into downstream assembly and AMR annotation steps (not yet in this repo — see the bash pipeline for those modules).
+This pipeline processes ONT long-read FASTQ files for the HCT Gut Resistome Study (Duke cohort, 14 samples). It is a Snakemake refactor of the bash pipeline at `HCT_Gut_Resistome_Sequence_Processing/`, now covering pre-QC through assembly, taxonomy, and AMR annotation (nucleotide- and protein-level).
