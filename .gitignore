@@ -8,6 +8,12 @@ LICENSE
 .snakemake/
 .pytest_cache/
 
+# ----- Generated reports ----- #
+# `snakemake --report` output -- a self-contained HTML bundling per-run results
+# (base64-embedded figures/tables) -- a generated artifact of a specific run,
+# not a source file. The figures it embeds are separately committed below.
+report.html
+
 
 # ----- File extensions ----- #
 *.bam
@@ -79,3 +85,16 @@ results/smoke_test/amr_nt/*
 results/smoke_test/amr_aa/*
 !results/smoke_test/amr_aa/smoke_test.amrfinder.tsv
 !results/smoke_test/amr_aa/smoke_test.rgi.txt
+
+# ----- Aggregation figures -----
+# The whole point of the Week 7 aggregation stage is the portfolio-facing figures
+# (see scripts/plot_*.py) -- unlike results/summary/'s intermediate TSVs (kept
+# uncommitted for consistency with results/taxonomy, results/evaluate, results/amr
+# above), these are the recruiter-visible payoff and are committed intentionally.
+!results/figures/
+results/figures/*
+!results/figures/amr_heatmap.png
+!results/figures/amr_heatmap.svg
+!results/figures/taxonomy_stacked_bar.png
+!results/figures/taxonomy_stacked_bar.svg
+!results/figures/assembly_stats.png

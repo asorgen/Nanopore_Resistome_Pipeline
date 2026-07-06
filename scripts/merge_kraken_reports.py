@@ -19,6 +19,15 @@ def load_bracken(path):
     return df[["name", "sample_id", "new_est_reads"]]
 
 
+def build_matrix(merged):
+    """Pivot concatenated Bracken rows into a species x sample matrix."""
+    matrix = merged.pivot_table(
+        index="name", columns="sample_id", values="new_est_reads", fill_value=0
+    )
+    matrix.index.name = "species"
+    return matrix
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input", nargs="+", required=True, help="Per-sample Bracken .bracken.out files")
@@ -26,11 +35,7 @@ def main():
     args = p.parse_args()
 
     merged = pd.concat([load_bracken(path) for path in args.input], ignore_index=True)
-    matrix = merged.pivot_table(
-        index="name", columns="sample_id", values="new_est_reads", fill_value=0
-    )
-    matrix.index.name = "species"
-    matrix.to_csv(args.output, sep="\t")
+    build_matrix(merged).to_csv(args.output, sep="\t")
 
 
 if __name__ == "__main__":
