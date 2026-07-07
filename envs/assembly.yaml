@@ -3,6 +3,7 @@ channels:
   - conda-forge
 dependencies:
   - flye>=2.9
+  - filtlong>=0.2
   - quast>=5.2
   - bbmap>=39  # reformat.sh, used for the post-QUAST contig length filter
   - pandas

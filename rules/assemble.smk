@@ -15,6 +15,7 @@ checkpoint assemble:
     params:
         min_overlap=config["assembly"]["min_overlap"],
         extra=config["assembly"]["extra"],
+        target_bases=config["assembly"].get("target_bases", ""),
     threads: config["assembly"]["threads"]
     resources:
         # 128GB (131072) OOM-killed 8/14 real samples; raised to 256GB (262144),
@@ -53,8 +54,24 @@ checkpoint assemble:
         # metaFlye's uneven-coverage metagenome mode. --genome-size is left unset:
         # metaFlye estimates per-component coverage on its own in --meta mode and
         # doesn't need a target genome size.
-        "flye --nano-raw {input.clean} --out-dir {output.outdir} --meta "
-        "--min-overlap {params.min_overlap} -t {threads} {params.extra} || true"
+        #
+        # If target_bases is set, filtlong pre-downsamples to that many bases before
+        # assembly. metaFlye's --asm-coverage flag is incompatible with --meta mode
+        # (Flye 2.9.6), so external downsampling is the only option for samples
+        # whose overlap graph is too large to assemble in a reasonable time.
+        # The temp file lives next to the output dir and is removed after assembly.
+        """
+        if [ -n "{params.target_bases}" ]; then
+            _tmpfq="{output.outdir}_downsampled.fastq"
+            filtlong --target_bases {params.target_bases} {input.clean} > "$_tmpfq"
+            flye --nano-raw "$_tmpfq" --out-dir {output.outdir} --meta \
+                --min-overlap {params.min_overlap} -t {threads} {params.extra} || true
+            rm -f "$_tmpfq"
+        else
+            flye --nano-raw {input.clean} --out-dir {output.outdir} --meta \
+                --min-overlap {params.min_overlap} -t {threads} {params.extra} || true
+        fi
+        """
 
 
 def assembly_fasta(wildcards):

@@ -57,6 +57,7 @@ taxonomy:
 assembly:
   min_overlap: 2000
   extra: ""
+  target_bases: ""
   min_contig_length: 1500
   threads: 16
   # Deletes metaFlye's internal stage directories (00-assembly/ .. 40-polishing/)
