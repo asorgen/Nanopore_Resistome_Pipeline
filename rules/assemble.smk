@@ -46,11 +46,12 @@ checkpoint assemble:
         # comfortable headroom) to 144h for this last remaining sample.
         # D00001D28 filtlong (100 Gb) run: timed out at 144h with 98.6% of
         # 00-assembly covered (20.17M / 20.45M reads) and MaxRSS 653GB (93.3%
-        # of 700GB). Resuming from existing partial state with --resume (via
-        # config.hpc.yaml extra); raised mem_mb to 800GB for headroom, runtime
-        # to 72h (ample for the last 1.4%).
+        # of 700GB). --resume attempt failed (Snakemake wiped the checkpoint
+        # dir on timeout, destroying the 00-assembly intermediates). Fresh
+        # 100 Gb start with 200h runtime to complete in one uninterrupted run.
+        # mem_mb=800GB retained for headroom (MaxRSS was 653GB last run).
         mem_mb=800000,
-        runtime=4320,
+        runtime=12000,
     conda:
         "../envs/assembly.yaml"
     shell:
