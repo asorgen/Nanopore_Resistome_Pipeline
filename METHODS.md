@@ -6,6 +6,44 @@ resistome workflow. Operational/debugging notes (SLURM resource tuning,
 troubleshooting a failed job) live in [CLAUDE.md](CLAUDE.md) instead — this
 file is about scientific and methodological rationale, not HPC mechanics.
 
+## 0. Why a Snakemake refactor
+
+The original pipeline was a set of SLURM batch scripts chained by hand:
+each stage was submitted once the previous one was seen to have finished,
+with sample lists maintained as text files and re-runs handled by editing
+those lists. That works, and it produced the study's results — but it puts
+three things on the operator that a workflow manager should own.
+
+**Dependency resolution.** With batch scripts, "what still needs to run" is
+a question the operator answers by looking at the filesystem. Snakemake
+derives it from the rule graph, so a partially-failed run is resumed by
+re-issuing the same command rather than by reconstructing which samples got
+how far. This matters at this pipeline's failure rate: metaFlye on real ONT
+metagenomes routinely fails a subset of samples on resources, and the
+correct next action is "re-run exactly the failed samples, touch nothing
+else."
+
+**Per-rule software environments.** The bash pipeline ran against
+whatever was loaded in the shell (`module load`, a shared conda env), which
+makes the software environment an implicit, unversioned input. Snakemake's
+`conda:` directive pins an environment per rule, so tools with conflicting
+dependencies coexist and the environment is declared in the repo rather
+than in the operator's shell history. This project has a concrete example
+of the failure mode that prevents: a stale protein reference in a shared
+`rgi` environment silently produced 0-ARG reports (see §6).
+
+**Provenance.** Snakemake records the code, parameters, and inputs behind
+each output, and `--report` bundles the run into a self-contained HTML
+artifact. With batch scripts, the parameters used for a given result live
+in whichever version of the script was on disk that day.
+
+The trade is real and worth stating: the DAG is harder to reason about than
+a linear script, checkpoint semantics (used here for assembly, whose output
+sample set isn't known ahead of time) are genuinely subtle, and a
+misconfigured aggregator rule can silently serialize work that should run
+in parallel. Those costs are paid once at authoring time; the batch-script
+costs above are paid on every run.
+
 ## 1. Read QC — NanoPlot
 
 NanoPlot (rather than FastQC) is used because it's built for long-read
@@ -195,6 +233,95 @@ expected, documented limitation of comparing two independently-called ORF
 sets without genomic-coordinate overlap matching (out of scope here), not
 a bug. The gene × sample abundance matrix itself is unaffected and remains
 valid for both tracks.
+
+## 7. Compositional considerations for taxonomic comparisons
+
+The pipeline's aggregation layer (`scripts/merge_kraken_reports.py`,
+`scripts/merge_amr.py`) emits taxon × sample and gene × sample matrices of
+counts and relative abundances. These are **compositional** data: sequencing
+returns a fixed-size sample of a community, so what is measured is each
+taxon's share of a total, not its absolute abundance. A real increase in one
+organism necessarily lowers every other organism's proportion, whether or not
+those organisms changed at all.
+
+The practical consequences for anyone using these matrices:
+
+- **Correlations between taxa are not interpretable at face value.** Because
+  the proportions sum to one, taxa are negatively correlated by construction.
+  Co-occurrence or co-exclusion inferred directly from these columns is
+  partly an artifact of the constraint, not biology.
+- **Between-sample comparison needs a ratio-based transform**, not raw
+  proportions — CLR (centered log-ratio) or ALR against a chosen reference is
+  the standard choice, with a zero-replacement strategy chosen deliberately
+  since metagenomic matrices are sparse.
+- **Long-read data has an additional wrinkle**: Kraken2 classifies reads, and
+  ONT reads vary in length by orders of magnitude, so a read-count-derived
+  proportion weights a 40 kb read the same as a 1 kb one. Base-weighted
+  abundance is the more defensible quantity for long reads.
+
+This pipeline deliberately stops at the count/proportion matrices and does
+**not** apply a transform: the appropriate choice depends on the downstream
+question (differential abundance, ordination, correlation network), and
+baking one in would hide it from the analyst. A CLR-transformed output
+alongside the raw matrices is on the roadmap (`ROADMAP.md`, Phase 3).
+
+## 8. What changes at production scale
+
+This repository is configured to run end-to-end on a laptop against the
+committed smoke-test dataset. Everything below is what a production
+deployment adds — stated explicitly, because the gap between "runs on the
+demo data" and "runs on a cohort" is where most workflow repos are silent.
+
+- **A committed SLURM profile.** Resource requests (`mem_mb`, `runtime`) are
+  currently inline in the rule definitions, tuned against this cluster's node
+  sizes. Production practice is a `profiles/slurm/config.yaml` holding
+  partition, account, and per-rule resource policy, so cluster-specific
+  configuration is separable from workflow logic. The real tuning history for
+  `assemble` — which needed a 4 TB node to complete the hardest sample — is a
+  good illustration of why that policy is cluster-specific and does not belong
+  hardcoded in the rule.
+- **Containers instead of Conda.** Per-rule Conda environments are portable
+  but are resolved against live channels, so a rebuild months later can
+  produce different versions. `envs/*.lock.yaml` mitigates this;
+  `--software-deployment-method apptainer` with per-rule containers removes
+  it, and is the standard for regulated or long-lived deployments.
+- **Reference databases become the deployment problem.** The Kraken2 database,
+  GRCh38, and CARD are all external, versioned artifacts far too large to
+  commit. At scale these need a documented provenance and version per run —
+  which database build produced which result — since a Kraken2 DB built to a
+  given RefSeq snapshot silently determines which taxa are detectable at all.
+  This is not hypothetical for the parent study: several species were absent
+  from the available database build and therefore invisible to classification.
+- **Bin-level resolution (GTDB-Tk) is HPC-only.** The Phase 2 binning track in
+  `ROADMAP.md` requires ~100 GB of reference data and high-memory nodes. That
+  is a deliberate scope boundary for this repository, not an oversight.
+- **Scale-out beyond one cluster.** Snakemake's storage plugins allow inputs
+  and outputs to live in object storage rather than a shared filesystem, which
+  is what a cloud or multi-site deployment would require. Nothing in the rule
+  definitions assumes a POSIX path beyond the `results/` prefix, so this is a
+  configuration change rather than a rewrite.
+
+## What this pipeline does NOT do
+
+Stated plainly, so the scope is unambiguous:
+
+- **No assembly polishing.** No Racon/Medaka polishing pass after metaFlye.
+  ONT assemblies retain residual per-base error, which matters most for
+  variant-level and allele-level AMR claims — treat gene *presence* calls as
+  the supported output, not SNP-level resistance-allele assignment.
+- **No MAG-level resolution.** AMR calls are per assembly, not per recovered
+  genome, so a gene cannot currently be attributed to a specific organism
+  (Phase 2, `ROADMAP.md`).
+- **No RGI BWT for long reads** (§6) — assembly-based calling instead, which
+  means ARGs present in reads but lost to assembly are not recovered.
+- **No batch-effect modeling or normalization.** Run-to-run and sequencing-batch
+  effects are not modeled; the pipeline emits matrices, and correcting them is
+  the analyst's decision (§7).
+- **No short-read or hybrid track.** Long-read only, despite the parent study
+  having paired Illumina data for the same samples.
+- **No statistical analysis.** No differential abundance testing, ordination,
+  or hypothesis testing — this is a processing pipeline that ends at tidy
+  matrices and descriptive figures.
 
 ## Known limitations (summary)
 

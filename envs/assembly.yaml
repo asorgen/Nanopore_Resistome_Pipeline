@@ -6,4 +6,4 @@ dependencies:
   - filtlong>=0.2
   - quast>=5.2
   - bbmap>=39  # reformat.sh, used for the post-QUAST contig length filter
-  - pandas
+  - pandas>=2.0

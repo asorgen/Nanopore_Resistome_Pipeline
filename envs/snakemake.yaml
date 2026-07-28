@@ -7,3 +7,6 @@ dependencies:
   - snakemake>=9.0,<10
   - pandas>=2.0
   - python>=3.11
+  # Dev tooling for the Python aggregation layer -- configured in pyproject.toml.
+  - pytest>=8.0
+  - ruff>=0.6

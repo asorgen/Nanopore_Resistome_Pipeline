@@ -76,12 +76,14 @@ def test_disagreement_types_cover_name_and_class(merge_outputs):
 
 
 def test_name_disagreement_row(merge_outputs):
-    row = merge_outputs["disagreements"].set_index("locus_id").loc["NODE_2_length_61003_cov_29.9_14"]
+    disagreements = merge_outputs["disagreements"].set_index("locus_id")
+    row = disagreements.loc["NODE_2_length_61003_cov_29.9_14"]
     assert row["gene_amrfinder"] == "tet(M)"
     assert row["gene_rgi"] == "tet(O)"
     assert row["disagreement_type"] == "name"
 
 
 def test_matched_locus_full_agreement_not_flagged(merge_outputs):
-    # vanA in sample1: same locus, same name, equivalent class after normalization -- not a disagreement
+    # vanA in sample1: same locus, same name, equivalent class after
+    # normalization -- not a disagreement
     assert "NODE_3_length_52210_cov_18.4_7" not in set(merge_outputs["disagreements"]["locus_id"])

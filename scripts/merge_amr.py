@@ -71,7 +71,8 @@ def find_disagreements(calls):
     disagreements = joined[name_differs | class_differs].copy()
     disagreements["disagreement_type"] = np.select(
         [
-            name_differs[name_differs | class_differs] & class_differs[name_differs | class_differs],
+            name_differs[name_differs | class_differs]
+            & class_differs[name_differs | class_differs],
             name_differs[name_differs | class_differs],
         ],
         ["name+class", "name"],
@@ -92,10 +93,14 @@ def find_disagreements(calls):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--amrfinder", nargs="+", required=True, help="Per-sample <sample>.amrfinder.tsv files")
+    p.add_argument(
+        "--amrfinder", nargs="+", required=True, help="Per-sample <sample>.amrfinder.tsv files"
+    )
     p.add_argument("--rgi", nargs="+", required=True, help="Per-sample <sample>.rgi.txt files")
     p.add_argument("--output", required=True, help="Output gene x sample matrix TSV")
-    p.add_argument("--disagreements", required=True, help="Output TSV of same-locus tool disagreements")
+    p.add_argument(
+        "--disagreements", required=True, help="Output TSV of same-locus tool disagreements"
+    )
     args = p.parse_args()
 
     calls = pd.concat(

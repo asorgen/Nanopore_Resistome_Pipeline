@@ -1,0 +1,18 @@
+# This repo is a Snakemake workflow, not an installable Python package -- this
+# file exists only to configure the Python tooling (pytest, ruff) applied to
+# the aggregation layer in scripts/ and its tests.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+# Snakefile/*.smk are Snakemake DSL, not valid Python -- ruff would flag the
+# rule syntax as errors, so they are excluded from linting.
+extend-exclude = [".snakemake", "results", "report"]
+
+[tool.ruff.lint]
+# E/W: pycodestyle, F: pyflakes, I: import sorting, UP: pyupgrade, B: bugbear.
+select = ["E", "W", "F", "I", "UP", "B"]

@@ -30,7 +30,9 @@ def build_matrix(merged):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--input", nargs="+", required=True, help="Per-sample Bracken .bracken.out files")
+    p.add_argument(
+        "--input", nargs="+", required=True, help="Per-sample Bracken .bracken.out files"
+    )
     p.add_argument("--output", required=True, help="Output species x sample TSV")
     args = p.parse_args()
 

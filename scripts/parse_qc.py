@@ -36,7 +36,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--nanostats", required=True, help="NanoStats.txt from NanoPlot pre-QC")
     p.add_argument("--trimmed", required=True, help="Trimmed reads FASTQ.gz (chopper output)")
-    p.add_argument("--clean", required=True, help="Host-removed reads FASTQ.gz (minimap2/samtools output)")
+    p.add_argument(
+        "--clean", required=True, help="Host-removed reads FASTQ.gz (minimap2/samtools output)"
+    )
     p.add_argument("--sample-id", required=True, dest="sample_id", help="Sample identifier")
     p.add_argument("--output", required=True, help="Output TSV path")
     args = p.parse_args()
@@ -48,7 +50,9 @@ def main():
     raw_reads = stats.get("raw_reads", 0)
     host_reads_removed = trimmed_reads - clean_reads
     pct_reads_kept = round(trimmed_reads / raw_reads * 100, 2) if raw_reads > 0 else 0.0
-    pct_host_removed = round(host_reads_removed / trimmed_reads * 100, 2) if trimmed_reads > 0 else 0.0
+    pct_host_removed = (
+        round(host_reads_removed / trimmed_reads * 100, 2) if trimmed_reads > 0 else 0.0
+    )
 
     row = {
         "sample_id": args.sample_id,

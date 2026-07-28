@@ -8,7 +8,6 @@ import argparse
 from pathlib import Path
 
 import pandas as pd
-
 from assembly_summary import build_summary, load_report
 from merge_amr import build_matrix as build_amr_matrix
 from merge_amr import find_disagreements, load_amrfinder, load_rgi

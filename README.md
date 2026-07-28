@@ -1,38 +1,46 @@
 # Nanopore_Resistome_Pipeline
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Snakemake](https://img.shields.io/badge/snakemake-≥8.0-brightgreen.svg)](https://snakemake.readthedocs.io)
+[![Snakemake](https://img.shields.io/badge/snakemake-≥9.0-brightgreen.svg)](https://snakemake.readthedocs.io)
 
-A reproducible Snakemake workflow for Oxford Nanopore long-read metagenomic
-analysis with a focus on antimicrobial resistance gene detection. Built from
-a production SLURM-orchestrated pipeline originally developed for the
-Hematopoietic Cell Transplantation (HCT) gut resistome study at UNC Charlotte.
+A reproducible Snakemake workflow for Oxford Nanopore long-read metagenomics,
+focused on detecting antimicrobial resistance genes (ARGs) in the gut
+microbiome. It takes raw ONT FASTQ files and produces tidy gene × sample and
+taxon × sample tables plus summary figures — read QC, trimming, host removal,
+taxonomic classification, metagenome assembly, and AMR gene calling by two
+independent tools at two levels of representation.
+
+It runs end-to-end on a laptop against the committed smoke-test dataset, and
+scales to a SLURM cluster unchanged. Every stage is pinned to its own Conda
+environment, with lock files recording the exact versions used for the real
+results.
+
+```bash
+conda env create -f envs/snakemake.yaml
+conda activate snakemake
+snakemake --use-conda --conda-frontend conda --cores 4
+```
+
+That command runs the full pipeline on the bundled 10,000-read mock-community
+dataset — no real sequencing data, reference databases, or HPC access needed.
+
+This is a Snakemake refactor of a SLURM-orchestrated bash pipeline built for
+the Hematopoietic Cell Transplantation (HCT) gut resistome study at UNC
+Charlotte, and has been run on that study's real Duke ONT cohort.
 
 ## What this pipeline does
 
 1. **Read QC** (NanoPlot) — per-sample read length and quality assessment.
 2. **Trimming** (chopper) — long-read quality and length filtering.
 3. **Host removal** (minimap2 + samtools) — removes human-derived reads using GRCh38.
-4. **Taxonomy** (Kraken2 + Bracken + Krona) — community composition.
+4. **Taxonomy** (Kraken2 + Bracken + Krona) — community composition, at read *and* assembly level.
 5. **Assembly** (metaFlye + QUAST) — *de novo* long-read metagenomic assembly with quality filtering.
-6. **AMR detection** (AMRFinder+, RGI) — nucleotide- and protein-level AMR gene prediction from assembly.
-7. **Summarize** — Python aggregation of per-sample results into tidy gene × sample / taxon × sample tables.
+6. **AMR detection** (AMRFinder+, RGI) — nucleotide- and protein-level ARG prediction from the assembly, with a cross-tool disagreement report.
+7. **Summarize** — Python aggregation of per-sample results into tidy gene × sample / taxon × sample tables and figures.
 
-Phase 2 modules (binning → refinement → MAG-level AMR) are documented in
-[ROADMAP.md](ROADMAP.md).
-
-## Quick start
-
-```bash
-mamba env create -f envs/snakemake.yaml
-mamba activate snakemake
-snakemake --use-conda --cores 4 --configfile config/config.yaml
-```
-
-The repository ships with a smoke-test dataset (10,000 Nanopore reads subsampled
-from the Zymo D6300 GridION mock community — see `tests/data/smoke/README.md`)
-so the pipeline runs end-to-end on a laptop without real sequencing data.
-Real Nanopore data is configured via `config/config.yaml`.
+It deliberately stops there: no polishing, no MAG-level resolution, no
+statistical analysis. See the "What this pipeline does NOT do" section of
+[METHODS.md](METHODS.md) for the full scope boundary, and
+[ROADMAP.md](ROADMAP.md) for what Phase 2 would add.
 
 ### Example output
 
@@ -42,24 +50,55 @@ from the smoke-test run (see `results/figures/`):
 ![Top species by sample](results/figures/taxonomy_stacked_bar.png)
 ![AMR gene calls](results/figures/amr_heatmap.png)
 
+## Running on your own data
+
+`config/config.yaml` is the committed smoke-test configuration. To run real
+data, point `samples` at your own sample sheet and supply the real reference
+paths (GRCh38 for host removal, a Kraken2 database for taxonomy). Cluster and
+site-specific settings belong in a second config file layered on top:
+
+```bash
+snakemake --executor slurm --use-conda --conda-frontend conda \
+          --configfile config/config.hpc.yaml --jobs 14
+```
+
+`run_pipeline.sh` wraps that invocation for the HCT deployment. Note that
+Snakemake replaces nested config blocks wholesale rather than deep-merging
+them, so an override block must list every key in that block.
+
+## Environments
+
+`envs/*.yaml` declares each stage's tools with minimum versions — that is what
+Snakemake installs from. `envs/*.lock.yaml` records the exact resolved versions
+from the environments that produced this project's real results, as a
+reproducibility receipt. Both are committed; see
+[CONTRIBUTING.md](CONTRIBUTING.md) for how to regenerate a lock file.
+
+## Documentation
+
+| File | Contents |
+|---|---|
+| [METHODS.md](METHODS.md) | Why each tool was chosen, the short → long-read swaps, known limitations, and what the pipeline does not do |
+| [ROADMAP.md](ROADMAP.md) | Phase 2 (binning → MAG-level AMR) and open questions |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to add a rule, run the tests, regenerate lock files |
+| `CLAUDE.md` | Operational notes — SLURM debugging, resource tuning, HPC paths |
+
+## Tests
+
+```bash
+pytest -v                                          # Python aggregation layer
+snakemake --use-conda --conda-frontend conda -n    # DAG builds and resolves
+```
+
 ## Provenance
 
 This pipeline is a Snakemake refactor of the long-read variant of
 [HCT_Gut_Resistome_Sequence_Processing](https://github.com/asorgen/HCT_Gut_Resistome_Sequence_Processing),
 a SLURM-orchestrated bash pipeline designed and implemented for the underlying
-HCT gut resistome study. The refactor adds: modern workflow orchestration,
-per-rule Conda environments, automated testing, continuous integration, and a
-Python analysis layer.
-
-## Methods + design choices
-
-See [METHODS.md](METHODS.md) for tool-choice rationale and the short- vs.
-long-read tool swaps made in this refactor.
-
-## Roadmap
-
-See [ROADMAP.md](ROADMAP.md) for planned Phase 2 modules (binning, refinement,
-MAG-level AMR detection).
+HCT gut resistome study. The refactor adds workflow orchestration and automatic
+dependency resolution, per-rule Conda environments with lock files, a tested
+Python analysis layer, and a smoke-test dataset that makes the whole thing
+runnable without access to the original data.
 
 ## Author
 

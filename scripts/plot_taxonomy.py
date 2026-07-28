@@ -27,7 +27,9 @@ def top_n_with_other(matrix, n):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--matrix", required=True, help="Species x sample abundance TSV")
-    p.add_argument("--top-n", type=int, default=10, dest="top_n", help="Number of top species to show")
+    p.add_argument(
+        "--top-n", type=int, default=10, dest="top_n", help="Number of top species to show"
+    )
     p.add_argument("--png", required=True, help="Output PNG path")
     p.add_argument("--svg", required=True, help="Output SVG path")
     args = p.parse_args()

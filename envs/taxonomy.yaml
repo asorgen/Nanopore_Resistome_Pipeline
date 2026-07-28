@@ -6,4 +6,4 @@ dependencies:
   - bracken>=2.9
   - krona>=2.8.1
   - krakentools>=1.2  # provides kreport2krona.py, used to feed ktImportText
-  - pandas
+  - pandas>=2.0
