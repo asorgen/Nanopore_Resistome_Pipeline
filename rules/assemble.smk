@@ -44,14 +44,15 @@ checkpoint assemble:
         # cap, same as its earlier check) -- a genuine complexity outlier, not
         # a sizing problem on either axis. Raised runtime only (memory has
         # comfortable headroom) to 144h for this last remaining sample.
-        # D00001D28 filtlong (100 Gb) run: timed out at 144h with 98.6% of
-        # 00-assembly covered (20.17M / 20.45M reads) and MaxRSS 653GB (93.3%
-        # of 700GB). --resume attempt failed (Snakemake wiped the checkpoint
-        # dir on timeout, destroying the 00-assembly intermediates). Fresh
-        # 100 Gb start with 200h runtime to complete in one uninterrupted run.
-        # mem_mb=800GB retained for headroom (MaxRSS was 653GB last run).
-        mem_mb=800000,
-        runtime=12000,
+        # D00001D28: 5 timeouts across 48h/96h/144h/144h/200h caps. The
+        # 100Gb filtlong runs (max 800GB/200h) failed because str-bm1 (1.5TB
+        # node) caused Flye to grind -- memory-constrained even though no OOM.
+        # Previously assembled successfully in the bash pipeline at 32 threads,
+        # 3,900 GB, 120h with full reads on a 4TB node (str-abm1/bm5/bm6).
+        # Matching those settings here: no filtlong, 32 threads via
+        # config.hpc.yaml, 3,900 GB, 144h (120h + buffer).
+        mem_mb=3900000,
+        runtime=8640,
     conda:
         "../envs/assembly.yaml"
     shell:
