@@ -51,31 +51,34 @@ checkpoint assemble:
         # 3,900 GB, 120h with full reads on a 4TB node (str-abm1/bm5/bm6).
         # Matching those settings here: no filtlong, 32 threads via
         # config.hpc.yaml, 3,900 GB, 144h (120h + buffer).
-        mem_mb=3900000,
+        # D00001D28: all prior runs used --nano-raw but should use --nano-hq —
+        # Duke samples were basecalled with Dorado (Q20+), and --nano-hq uses
+        # stricter overlap detection that keeps the graph tractable for
+        # high-coverage samples (D00001D28 overlap coverage: 29363x). Bash
+        # pipeline used --nano-hq at 500GB/32t/120h and succeeded. Matched here.
+        mem_mb=512000,
         runtime=8640,
     conda:
         "../envs/assembly.yaml"
     shell:
-        # --nano-raw: input is raw (non-Q20) ONT reads post host-removal, not the
-        # higher-accuracy basecaller output --nano-hq expects. --meta enables
-        # metaFlye's uneven-coverage metagenome mode. --genome-size is left unset:
-        # metaFlye estimates per-component coverage on its own in --meta mode and
-        # doesn't need a target genome size.
+        # --nano-hq: Duke samples were basecalled with Dorado (≥0.4.1, Q20+).
+        # --nano-hq uses stricter overlap requirements than --nano-raw, which
+        # dramatically prunes the overlap graph for high-coverage samples.
+        # --meta enables metaFlye's uneven-coverage metagenome mode.
         #
-        # If target_bases is set, filtlong pre-downsamples to that many bases before
-        # assembly. metaFlye's --asm-coverage flag is incompatible with --meta mode
-        # (Flye 2.9.6), so external downsampling is the only option for samples
-        # whose overlap graph is too large to assemble in a reasonable time.
-        # The temp file lives next to the output dir and is removed after assembly.
+        # If target_bases is set, filtlong pre-downsamples before assembly.
+        # metaFlye's --asm-coverage is incompatible with --meta (Flye 2.9.6),
+        # so external downsampling is the only option. Temp file is removed
+        # after assembly.
         """
         if [ -n "{params.target_bases}" ]; then
             _tmpfq="{output.outdir}_downsampled.fastq"
             filtlong --target_bases {params.target_bases} {input.clean} > "$_tmpfq"
-            flye --nano-raw "$_tmpfq" --out-dir {output.outdir} --meta \
+            flye --nano-hq "$_tmpfq" --out-dir {output.outdir} --meta \
                 --min-overlap {params.min_overlap} -t {threads} {params.extra} || true
             rm -f "$_tmpfq"
         else
-            flye --nano-raw {input.clean} --out-dir {output.outdir} --meta \
+            flye --nano-hq {input.clean} --out-dir {output.outdir} --meta \
                 --min-overlap {params.min_overlap} -t {threads} {params.extra} || true
         fi
         """

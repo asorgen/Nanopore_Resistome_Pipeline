@@ -164,6 +164,7 @@ Nanopore_Resistome_Pipeline/
 ## Key Design Choices
 
 - **No Porechop**: Duke samples were basecalled with Dorado (≥0.4.1), which strips adapters. Chopper handles quality + length filtering only.
+- **`--nano-hq` not `--nano-raw`**: Dorado-basecalled reads are Q20+ and must use `--nano-hq` in Flye. Using `--nano-raw` (which is for older, lower-accuracy basecallers) applies overly permissive overlap detection and produces an intractably dense graph on high-coverage samples.
 - **Output format**: host_removal writes gzipped FASTQ (`.fastq.gz`) to save storage.
 - **rule all targets**: `host_removal_all` + `parse_qc_all` — the pipeline completes when all samples have clean reads and a per-sample QC summary TSV.
 - **SLURM resources**: integer minutes for `runtime` (executor plugin format), MB for `mem_mb`.
