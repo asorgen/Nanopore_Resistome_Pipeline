@@ -16,7 +16,7 @@ rule prodigal:
         faa="results/{sample}/amr_aa/{sample}_genes.faa",
     resources:
         mem_mb=8000,
-        runtime=60,
+        runtime=360,
     conda:
         "../envs/amr.yaml"
     shell:
