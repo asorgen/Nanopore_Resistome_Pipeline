@@ -47,15 +47,19 @@ taxonomy:
   threads: 8
 
 # Long-read metagenomic assembly (metaFlye --meta) + evaluation (QUAST)
-# min_overlap is metaFlye's minimum read overlap for unitig construction; raising
-# it trades sensitivity on short overlaps for fewer spurious joins on noisy ONT
-# reads. genome_size is intentionally not set: metaFlye's --meta mode estimates
+# min_overlap is metaFlye's minimum read overlap for unitig construction. Left EMPTY
+# so Flye auto-selects it per sample from that sample's read-length distribution --
+# a previously hardcoded 2000 turned out to be wrong in *both* directions on real
+# data: Flye picks 1000 for a sample with reads N50 5,160 and 3000 for one with reads
+# N50 7,014, and forcing 2000 on the latter cost 23% more contigs and 10.7% of N50.
+# Set this to a number only to deliberately override Flye's choice.
+# genome_size is intentionally not set: metaFlye's --meta mode estimates
 # per-component coverage on its own and doesn't need a target genome size.
 # min_contig_length matches the short-read pipeline's contig filter (see
 # rules/evaluate.smk) -- contigs below this are mostly partial genes and add
 # noise to downstream AMR/taxonomy calls.
 assembly:
-  min_overlap: 2000
+  min_overlap: ""
   extra: ""
   target_bases: ""
   min_contig_length: 1500

@@ -1,0 +1,13 @@
+ 15.00	1500	1500	U	0	unclassified
+ 85.00	8500	10	R	1	root
+ 84.90	8490	20	R1	131567	  cellular organisms
+ 60.00	6000	100	D	2	    Bacteria
+ 40.00	4000	50	P	1224	      Proteobacteria
+ 30.00	3000	200	G	561	        Escherichia
+ 25.00	550	400	S	562	          Escherichia coli
+  1.50	150	150	S1	1266749	            Escherichia coli O157
+ 10.00	1000	80	G	590	        Salmonella
+  0.00	0	0	S	28901	          Salmonella enterica
+ 20.00	2000	300	P	1239	      Firmicutes
+ 12.00	1200	1200	S	1423	        Bacillus subtilis
+  8.00	800	800	S	1280	        Staphylococcus aureus

@@ -61,9 +61,25 @@ checkpoint assemble:
     conda:
         "../envs/assembly.yaml"
     shell:
-        # --nano-hq: Duke samples were basecalled with Dorado (≥0.4.1, Q20+).
-        # --nano-hq uses stricter overlap requirements than --nano-raw, which
-        # dramatically prunes the overlap graph for high-coverage samples.
+        # --nano-hq, applied uniformly to every sample. The cohort's measured median
+        # read quality is Q9.5-18.6 -- no sample is Q20+, so the mode is NOT justified
+        # by read accuracy alone. It is chosen because (a) a uniform mode avoids a
+        # per-sample parameter that would correlate with timepoint (median read quality
+        # vs timepoint: rho=0.763, p=0.0015 -- low-quality samples are disproportionately
+        # pre-transplant/early, so a quality-keyed rule would manufacture a spurious time
+        # trend in ARG yield), (b) it is the only mode that assembles D00001D28, which
+        # OOM-killed at 700GB after 5d06h under --nano-raw, and (c) the cost is small on
+        # this data: at the quality boundary (D00001D1, Q13.6, Dorado) --nano-raw gained
+        # only 2.2% bases while losing 12.1% of N50. The two Guppy/R9.4.1 samples
+        # (D00001PRE, D00002D10) are genuinely under-assembled by ~10% -- recorded as a
+        # limitation, handled in analysis rather than by a per-sample mode.
+        #
+        # min_overlap is left EMPTY by default so Flye auto-selects per sample from the
+        # read-length distribution. The previous hardcoded 2000 was wrong in both
+        # directions: Flye picks 1000 for D00001D21 (reads N50 5,160) and 3000 for
+        # D00002D29 (reads N50 7,014), where 2000 cost 23% more contigs and 10.7% of N50.
+        # Set assembly.min_overlap to a number only to deliberately override that.
+        #
         # --meta enables metaFlye's uneven-coverage metagenome mode.
         #
         # If target_bases is set, filtlong pre-downsamples before assembly.
@@ -71,15 +87,18 @@ checkpoint assemble:
         # so external downsampling is the only option. Temp file is removed
         # after assembly.
         """
+        _ov=""
+        if [ -n "{params.min_overlap}" ]; then _ov="--min-overlap {params.min_overlap}"; fi
+
         if [ -n "{params.target_bases}" ]; then
             _tmpfq="{output.outdir}_downsampled.fastq"
             filtlong --target_bases {params.target_bases} {input.clean} > "$_tmpfq"
             flye --nano-hq "$_tmpfq" --out-dir {output.outdir} --meta \
-                --min-overlap {params.min_overlap} -t {threads} {params.extra} || true
+                $_ov -t {threads} {params.extra} || true
             rm -f "$_tmpfq"
         else
             flye --nano-hq {input.clean} --out-dir {output.outdir} --meta \
-                --min-overlap {params.min_overlap} -t {threads} {params.extra} || true
+                $_ov -t {threads} {params.extra} || true
         fi
         """
 

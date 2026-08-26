@@ -9,7 +9,7 @@
 rule summarize:
     input:
         qc=expand("results/{sample}/qc/qc_summary.tsv", sample=SAMPLES),
-        bracken=expand("results/{sample}/taxonomy/{sample}.bracken.out", sample=SAMPLES),
+        kreport=expand("results/{sample}/taxonomy/{sample}.kreport", sample=SAMPLES),
         quast=lambda wildcards: expand(
             "results/{sample}/evaluate/report.tsv", sample=assembled_samples()
         ),
@@ -37,7 +37,7 @@ rule summarize:
         """
         python scripts/summarize.py \
             --qc {input.qc} \
-            --bracken {input.bracken} \
+            --kreport {input.kreport} \
             --quast {input.quast} \
             --amr-nt-amrfinder {input.amr_nt_amrfinder} \
             --amr-nt-rgi {input.amr_nt_rgi} \

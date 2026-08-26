@@ -12,7 +12,7 @@ from assembly_summary import build_summary, load_report
 from merge_amr import build_matrix as build_amr_matrix
 from merge_amr import find_disagreements, load_amrfinder, load_rgi, sample_id_from_path
 from merge_kraken_reports import build_matrix as build_species_matrix
-from merge_kraken_reports import load_bracken
+from merge_kraken_reports import load_kreport
 
 
 def merge_qc(paths):
@@ -59,7 +59,7 @@ def merge_amr_tracks(nt_amrfinder, nt_rgi, aa_amrfinder, aa_rgi):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--qc", nargs="+", required=True, help="Per-sample qc_summary.tsv files")
-    p.add_argument("--bracken", nargs="+", required=True, help="Per-sample .bracken.out files")
+    p.add_argument("--kreport", nargs="+", required=True, help="Per-sample Kraken2 .kreport files")
     p.add_argument("--quast", nargs="+", required=True, help="Per-sample QUAST report.tsv files")
     p.add_argument("--amr-nt-amrfinder", nargs="+", required=True, dest="amr_nt_amrfinder")
     p.add_argument("--amr-nt-rgi", nargs="+", required=True, dest="amr_nt_rgi")
@@ -74,7 +74,7 @@ def main():
     merge_qc(args.qc).to_csv(outdir / "qc_summary.tsv", sep="\t", index=False)
 
     species = build_species_matrix(
-        pd.concat([load_bracken(f) for f in args.bracken], ignore_index=True)
+        pd.concat([load_kreport(f) for f in args.kreport], ignore_index=True)
     )
     species.to_csv(outdir / "species_abundance.tsv", sep="\t")
 
