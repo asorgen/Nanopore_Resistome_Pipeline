@@ -37,11 +37,19 @@ def load_rgi(path):
     return df[["sample_id", "locus_id", "gene", "drug_class", "tool"]]
 
 
-def build_matrix(calls):
+def build_matrix(calls, samples):
     """Gene x sample matrix. Value is the number of tool-calls for that gene in that
     sample: 2 means AMRFinder+ and RGI both called it (independent corroboration),
-    1 means only one tool called it."""
+    1 means only one tool called it.
+
+    Columns are reindexed onto `samples` (every sample whose files were passed in)
+    rather than onto the samples that happen to appear in `calls`. A sample where
+    both tools found zero ARGs contributes no rows to `calls`, so the groupby alone
+    would drop it from the matrix entirely -- making "no ARGs detected" (a real
+    result, e.g. the low-biomass D00002PRE assembly) indistinguishable downstream
+    from "sample was never run"."""
     matrix = calls.groupby(["gene", "sample_id"]).size().unstack(fill_value=0)
+    matrix = matrix.reindex(columns=sorted(samples), fill_value=0)
     matrix.index.name = "gene"
     return matrix
 
@@ -107,8 +115,11 @@ def main():
         [load_amrfinder(f) for f in args.amrfinder] + [load_rgi(f) for f in args.rgi],
         ignore_index=True,
     )
+    samples = {sample_id_from_path(f, ".amrfinder.tsv") for f in args.amrfinder} | {
+        sample_id_from_path(f, ".rgi.txt") for f in args.rgi
+    }
 
-    build_matrix(calls).to_csv(args.output, sep="\t")
+    build_matrix(calls, samples).to_csv(args.output, sep="\t")
     find_disagreements(calls).to_csv(args.disagreements, sep="\t", index=False)
 
 

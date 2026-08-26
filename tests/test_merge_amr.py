@@ -87,3 +87,36 @@ def test_matched_locus_full_agreement_not_flagged(merge_outputs):
     # vanA in sample1: same locus, same name, equivalent class after
     # normalization -- not a disagreement
     assert "NODE_3_length_52210_cov_18.4_7" not in set(merge_outputs["disagreements"]["locus_id"])
+
+
+@pytest.fixture(scope="module")
+def merge_outputs_with_empty_sample(tmp_path_factory):
+    """sample3's tool outputs are header-only: both tools found zero ARGs."""
+    outdir = tmp_path_factory.mktemp("merge_amr_empty")
+    matrix = outdir / "gene_matrix.tsv"
+    subprocess.run(
+        [
+            sys.executable,
+            str(SCRIPT),
+            "--amrfinder",
+            *[str(FIXTURES / f"sample{i}.amrfinder.tsv") for i in (1, 2, 3)],
+            "--rgi",
+            *[str(FIXTURES / f"sample{i}.rgi.txt") for i in (1, 2, 3)],
+            "--output",
+            str(matrix),
+            "--disagreements",
+            str(outdir / "disagreements.tsv"),
+        ],
+        check=True,
+    )
+    return pd.read_csv(matrix, sep="\t", index_col="gene")
+
+
+def test_zero_arg_sample_kept_as_column(merge_outputs_with_empty_sample):
+    # A sample where both tools found nothing must still appear -- "no ARGs
+    # detected" is a real result, not a missing sample.
+    assert list(merge_outputs_with_empty_sample.columns) == ["sample1", "sample2", "sample3"]
+
+
+def test_zero_arg_sample_column_is_all_zero(merge_outputs_with_empty_sample):
+    assert (merge_outputs_with_empty_sample["sample3"] == 0).all()

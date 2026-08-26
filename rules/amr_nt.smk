@@ -60,8 +60,8 @@ rule rgi_nt:
         card_db=config["amr"]["card_db"],
     threads: config["amr"]["threads"]
     resources:
-        mem_mb=16000,
-        runtime=120,
+        mem_mb=32000,
+        runtime=360,
     conda:
         "../envs/amr.yaml"
     shell:

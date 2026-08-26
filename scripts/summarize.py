@@ -10,7 +10,7 @@ from pathlib import Path
 import pandas as pd
 from assembly_summary import build_summary, load_report
 from merge_amr import build_matrix as build_amr_matrix
-from merge_amr import find_disagreements, load_amrfinder, load_rgi
+from merge_amr import find_disagreements, load_amrfinder, load_rgi, sample_id_from_path
 from merge_kraken_reports import build_matrix as build_species_matrix
 from merge_kraken_reports import load_bracken
 
@@ -36,7 +36,16 @@ def merge_amr_tracks(nt_amrfinder, nt_rgi, aa_amrfinder, aa_rgi):
     nt_calls["track"] = "nt"
     aa_calls["track"] = "aa"
 
-    matrix = build_amr_matrix(pd.concat([nt_calls, aa_calls], ignore_index=True))
+    # Sample set comes from the input filenames, not from the calls, so a sample where
+    # both tools found zero ARGs still gets an all-zero column instead of disappearing
+    # from the matrix -- see build_matrix's docstring in merge_amr.py.
+    samples = (
+        {sample_id_from_path(f, ".amrfinder.tsv") for f in nt_amrfinder}
+        | {sample_id_from_path(f, ".amrfinder.tsv") for f in aa_amrfinder}
+        | {sample_id_from_path(f, ".rgi.txt") for f in nt_rgi}
+        | {sample_id_from_path(f, ".rgi.txt") for f in aa_rgi}
+    )
+    matrix = build_amr_matrix(pd.concat([nt_calls, aa_calls], ignore_index=True), samples)
 
     nt_disagreements = find_disagreements(nt_calls)
     nt_disagreements["track"] = "nt"
