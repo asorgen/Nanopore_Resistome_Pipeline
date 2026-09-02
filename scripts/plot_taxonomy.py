@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Stacked bar chart of the top-N most abundant species per sample (Bracken)."""
+"""Stacked bar chart of the top-N most abundant species per sample.
+
+Abundances come from the Kraken2 reports (clade counts at rank S), not Bracken --
+see scripts/merge_kraken_reports.py for why Bracken is not used on these read lengths."""
 
 import argparse
 
@@ -41,7 +44,7 @@ def main():
     reduced.T.plot(kind="bar", stacked=True, ax=ax, colormap="tab20")
     ax.set_xlabel("Sample")
     ax.set_ylabel("Relative abundance")
-    ax.set_title(f"Top {args.top_n} species by sample (Bracken)")
+    ax.set_title(f"Top {args.top_n} species by sample (Kraken2)")
     ax.legend(loc="center left", bbox_to_anchor=(1.0, 0.5), title="Species", fontsize="small")
     fig.tight_layout()
 
