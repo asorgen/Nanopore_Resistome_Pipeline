@@ -1,5 +1,6 @@
 # Nanopore_Resistome_Pipeline
 
+[![CI](https://github.com/asorgen/Nanopore_Resistome_Pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/asorgen/Nanopore_Resistome_Pipeline/actions/workflows/ci.yml)
 [![Snakemake](https://img.shields.io/badge/snakemake-≥9.0-brightgreen.svg)](https://snakemake.readthedocs.io)
 
 A reproducible Snakemake workflow for Oxford Nanopore long-read metagenomics,

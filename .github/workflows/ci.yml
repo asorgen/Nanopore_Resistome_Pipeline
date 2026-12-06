@@ -1,0 +1,40 @@
+# Continuous integration: on every push and pull request, check that
+#   1. the Snakemake workflow parses and builds a valid job graph (dry run), and
+#   2. the Python aggregation scripts pass their pytest suite.
+#
+# The full pipeline is not executed here: Kraken2, CARD and AMRFinder+ databases
+# are too large for a CI runner. The dry run validates the DAG for every rule;
+# the tests validate the scripts on small fixtures. The dry run does not create
+# per-rule conda environments, so only envs/snakemake.yaml is installed.
+
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        # login shell so the micromamba environment is active in every step
+        shell: bash -el {0}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Snakemake environment
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: envs/snakemake.yaml
+          cache-environment: true
+
+      - name: Snakemake dry run (smoke config)
+        run: snakemake --cores 2 --dry-run
+
+      - name: Run pytest
+        run: pytest -v
