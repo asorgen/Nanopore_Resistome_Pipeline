@@ -24,11 +24,17 @@ def parse_nanostats(path):
 
 
 def count_reads_fastq_gz(path):
-    """Count reads in a gzipped FASTQ file (line count / 4)."""
+    """Count reads in a gzipped FASTQ file (line count / 4).
+
+    Raises ValueError if the line count is not a multiple of 4, which means the
+    file is truncated or malformed; rounding down would silently undercount.
+    """
     n = 0
     with gzip.open(path, "rt") as fh:
         for _ in fh:
             n += 1
+    if n % 4 != 0:
+        raise ValueError(f"{path}: {n} lines is not a multiple of 4 (truncated or malformed FASTQ)")
     return n // 4
 
 
