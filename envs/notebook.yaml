@@ -1,0 +1,15 @@
+# Environment for notebooks/01_walkthrough.ipynb.
+#   conda env create -f envs/notebook.yaml
+#   conda activate nanopore_notebook
+#   jupyter lab notebooks/01_walkthrough.ipynb
+name: nanopore_notebook
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.11
+  - pandas>=2.0
+  - numpy
+  - matplotlib>=3.7
+  - jupyterlab
+  - nbconvert
+  - ipykernel

@@ -1,0 +1,23 @@
+Assembly	smoke_test
+# contigs (>= 0 bp)	97
+# contigs (>= 1000 bp)	97
+# contigs (>= 5000 bp)	84
+# contigs (>= 10000 bp)	37
+# contigs (>= 25000 bp)	2
+# contigs (>= 50000 bp)	1
+Total length (>= 0 bp)	984905
+Total length (>= 1000 bp)	984905
+Total length (>= 5000 bp)	931348
+Total length (>= 10000 bp)	594140
+Total length (>= 25000 bp)	81527
+Total length (>= 50000 bp)	50348
+# contigs	97
+Largest contig	50348
+Total length	984905
+GC (%)	43.23
+N50	12211
+N90	5839
+auN	14460.6
+L50	28
+L90	76
+# N's per 100 kbp	0.00

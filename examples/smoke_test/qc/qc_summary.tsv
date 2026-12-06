@@ -1,0 +1,2 @@
+sample_id	raw_reads	median_quality_pre	median_length_pre	trimmed_reads	pct_reads_kept	host_reads_removed	clean_reads	pct_host_removed
+smoke_test	10000	9.1	3324	7036	70.36	0	7036	0.0

@@ -1,0 +1,527 @@
+  0.09	6	6	U	0	unclassified
+ 99.91	7030	0	R	1	root
+ 99.91	7030	0	R1	131567	  cellular organisms
+ 94.66	6660	2	D	2	    Bacteria
+ 75.70	5326	1	D1	1783272	      Terrabacteria group
+ 75.68	5325	0	P	1239	        Firmicutes
+ 75.68	5325	7	C	91061	          Bacilli
+ 47.70	3356	0	O	1385	            Bacillales
+ 19.71	1387	0	F	186817	              Bacillaceae
+ 19.70	1386	194	G	1386	                Bacillus
+ 14.53	1022	153	G1	653685	                  Bacillus subtilis group
+  6.78	477	353	S	1423	                    Bacillus subtilis
+  1.62	114	51	S1	135461	                      Bacillus subtilis subsp. subtilis
+  0.45	32	32	S2	1052588	                        Bacillus subtilis subsp. subtilis str. RO-NN-1
+  0.14	10	10	S2	1192196	                        Bacillus subtilis subsp. subtilis str. BSP1
+  0.07	5	5	S2	224308	                        Bacillus subtilis subsp. subtilis str. 168
+  0.07	5	5	S2	1302650	                        Bacillus subtilis subsp. subtilis str. BAB-1
+  0.06	4	3	S2	535025	                        Bacillus subtilis subsp. subtilis str. JH642
+  0.01	1	1	S3	1232554	                          Bacillus subtilis subsp. subtilis str. JH642 substr. AG174
+  0.06	4	4	S2	1404258	                        Bacillus subtilis subsp. subtilis str. OH 131.1
+  0.04	3	3	S2	535024	                        Bacillus subtilis subsp. subtilis str. SMY
+  0.06	4	4	S1	1233100	                      Bacillus subtilis XF-1
+  0.03	2	2	S1	86029	                      Bacillus subtilis subsp. natto
+  0.03	2	2	S1	1415167	                      Bacillus subtilis PY79
+  0.01	1	1	S1	936156	                      Bacillus subtilis BSn5
+  0.01	1	1	S1	1453990	                      Bacillus subtilis HJ5
+  1.45	102	102	S	72361	                    Bacillus vallismortis
+  1.18	83	83	S	227866	                    Bacillus tequilensis
+  0.98	69	8	G2	653388	                    Bacillus mojavensis subgroup
+  0.63	44	44	S	72360	                      Bacillus mojavensis
+  0.24	17	17	S	260554	                      Bacillus halotolerans
+  0.72	51	8	G2	1938374	                    Bacillus amyloliquefaciens group
+  0.51	36	30	S	492670	                      Bacillus velezensis
+  0.04	3	3	S1	1458206	                        Bacillus velezensis NJN-6
+  0.01	1	1	S1	1155777	                        Bacillus velezensis YAU B9601-Y2
+  0.01	1	1	S1	1225788	                        Bacillus velezensis AS43.3
+  0.01	1	1	S1	1338518	                        Bacillus velezensis UCMB5033
+  0.10	7	6	S	1390	                      Bacillus amyloliquefaciens
+  0.01	1	1	S1	692420	                        Bacillus amyloliquefaciens DSM 7 = ATCC 23350
+  0.51	36	0	S	96241	                    Bacillus spizizenii
+  0.34	24	24	S1	1052585	                      Bacillus subtilis subsp. spizizenii TU-B-10
+  0.10	7	7	S1	703612	                      Bacillus subtilis subsp. spizizenii ATCC 6633 = JCM 2499
+  0.07	5	5	S1	655816	                      Bacillus subtilis subsp. spizizenii str. W23
+  0.40	28	28	S	483913	                    Bacillus inaquosorum
+  0.21	15	14	S	1452	                    Bacillus atrophaeus
+  0.01	1	1	S1	1239783	                      Bacillus atrophaeus UCMB-5137
+  0.11	8	8	S	1648923	                    Bacillus paralicheniformis
+  1.05	74	74	S	2715209	                  Bacillus rugosus
+  0.55	39	39	S	2487276	                  Bacillus cabrialesii
+  0.50	35	10	G1	185979	                  unclassified Bacillus (in: Bacteria)
+  0.09	6	6	S	2070759	                    Bacillus sp. MBGLi79
+  0.06	4	4	S	2809036	                    Bacillus sp. LJBS06
+  0.06	4	4	S	1127744	                    Bacillus sp. JS
+  0.04	3	3	S	2762329	                    Bacillus sp. PAMC26543
+  0.03	2	2	S	2789210	                    Bacillus sp. A1(2020)
+  0.01	1	1	S	2267265	                    Bacillus sp. DM2
+  0.01	1	1	S	1071078	                    Bacillus sp. NSP9.1
+  0.01	1	1	S	2014076	                    Bacillus sp. FJAT-42376
+  0.01	1	1	S	2859227	                    Bacillus sp. LJBS17
+  0.01	1	1	S	2888526	                    Bacillus sp. BC1-43
+  0.01	1	1	S	2448811	                    Bacillus sp. WR11
+  0.16	11	11	S	1963032	                  Bacillus intestinalis
+  0.06	4	0	G1	86661	                  Bacillus cereus group
+  0.01	1	0	S	1392	                    Bacillus anthracis
+  0.01	1	1	S1	1449979	                      Bacillus anthracis str. V770-NP-1R
+  0.01	1	1	S	1428	                    Bacillus thuringiensis
+  0.01	1	1	S	580165	                    Bacillus cytotoxicus
+  0.01	1	1	S	2026186	                    Bacillus paranthracis
+  0.03	2	2	S	1408	                  Bacillus pumilus
+  0.03	2	0	G1	1792192	                  Bacillus altitudinis complex
+  0.03	2	2	S	293387	                    Bacillus altitudinis
+  0.01	1	1	S	561879	                  Bacillus safensis
+  0.01	1	1	S	1664069	                  Bacillus glycinifermentans
+  0.01	1	1	S	1742359	                  Bacillus dafuensis
+  0.01	1	0	G	400634	                Lysinibacillus
+  0.01	1	1	S	28031	                  Lysinibacillus fusiformis
+ 15.34	1079	0	F	186820	              Listeriaceae
+ 15.34	1079	2	G	1637	                Listeria
+ 15.25	1073	727	S	1639	                  Listeria monocytogenes
+  1.01	71	71	S1	930781	                    Listeria monocytogenes J1816
+  0.92	65	19	S1	2065118	                    Listeria monocytogenes serotype 4b
+  0.17	12	12	S2	1196161	                      Listeria monocytogenes serotype 4b str. 81-0861
+  0.14	10	10	S2	1196159	                      Listeria monocytogenes serotype 4b str. 81-0558
+  0.11	8	8	S2	265669	                      Listeria monocytogenes serotype 4b str. F2365
+  0.10	7	7	S2	568819	                      Listeria monocytogenes serotype 4b str. CLIP 80459
+  0.10	7	7	S2	1196160	                      Listeria monocytogenes serotype 4b str. 81-0592
+  0.03	2	2	S2	1196162	                      Listeria monocytogenes serotype 4b str. 10-0809
+  0.65	46	8	S1	1906951	                    Listeria monocytogenes serotype 1/2a
+  0.07	5	5	S2	1385999	                      Listeria monocytogenes serotype 1/2a str. 01-6771
+  0.06	4	4	S2	1386004	                      Listeria monocytogenes serotype 1/2a str. 10-0819
+  0.06	4	4	S2	1385998	                      Listeria monocytogenes serotype 1/2a str. 01-5252
+  0.04	3	3	S2	1386005	                      Listeria monocytogenes serotype 1/2a str. 11-4254
+  0.04	3	3	S2	1386002	                      Listeria monocytogenes serotype 1/2a str. 08-7363
+  0.04	3	3	S2	1386001	                      Listeria monocytogenes serotype 1/2a str. 08-7362
+  0.04	3	3	S2	1386000	                      Listeria monocytogenes serotype 1/2a str. 03-5473
+  0.04	3	3	S2	1196186	                      Listeria monocytogenes serotype 1/2a str. 08-7669
+  0.03	2	2	S2	1386007	                      Listeria monocytogenes serotype 1/2a str. 98-0291
+  0.03	2	2	S2	1386003	                      Listeria monocytogenes serotype 1/2a str. 08-7364
+  0.03	2	2	S2	1385997	                      Listeria monocytogenes serotype 1/2a str. 01-1468
+  0.01	1	1	S2	1196187	                      Listeria monocytogenes serotype 1/2a str. 10-0814
+  0.01	1	1	S2	1386008	                      Listeria monocytogenes serotype 1/2a str. 99-6871
+  0.01	1	1	S2	1196168	                      Listeria monocytogenes serotype 1/2a str. 10-4758
+  0.01	1	1	S2	1196177	                      Listeria monocytogenes serotype 1/2a str. 95-0093
+  0.27	19	19	S1	393119	                    Listeria monocytogenes FSL J1-208
+  0.23	16	16	S1	1126011	                    Listeria monocytogenes 07PF0776
+  0.16	11	11	S1	393127	                    Listeria monocytogenes Finland 1998
+  0.14	10	10	S1	930782	                    Listeria monocytogenes J1-220
+  0.14	10	10	S1	879089	                    Listeria monocytogenes SLCC2540
+  0.14	10	10	S1	863767	                    Listeria monocytogenes serotype 7 str. SLCC2482
+  0.13	9	9	S1	882095	                    Listeria monocytogenes ATCC 19117
+  0.09	6	6	S1	882094	                    Listeria monocytogenes L312
+  0.09	6	6	S1	1457188	                    Listeria monocytogenes WSLC1042
+  0.09	6	6	S1	882097	                    Listeria monocytogenes SLCC2376
+  0.09	6	6	S1	393126	                    Listeria monocytogenes FSL R2-561
+  0.07	5	5	S1	882096	                    Listeria monocytogenes SLCC5850
+  0.07	5	5	S1	393133	                    Listeria monocytogenes 10403S
+  0.07	5	5	S1	1027396	                    Listeria monocytogenes str. Scott A
+  0.06	4	4	S1	1299895	                    Listeria monocytogenes CFSAN002349
+  0.06	4	4	S1	879088	                    Listeria monocytogenes SLCC2378
+  0.06	4	4	S1	563174	                    Listeria monocytogenes L99
+  0.06	4	4	S1	169963	                    Listeria monocytogenes EGD-e
+  0.04	3	3	S1	393118	                    Listeria monocytogenes FSL J1-175
+  0.04	3	0	S1	2049008	                    Listeria monocytogenes serotype 1/2c
+  0.03	2	2	S2	1196194	                      Listeria monocytogenes serotype 1/2c str. 10-5026
+  0.01	1	1	S2	1196193	                      Listeria monocytogenes serotype 1/2c str. 10-5025
+  0.04	3	3	S1	932919	                    Listeria monocytogenes SLCC2755
+  0.04	3	3	S1	882020	                    Listeria monocytogenes SLCC2479
+  0.04	3	3	S1	393130	                    Listeria monocytogenes J0161
+  0.03	2	2	S1	1030009	                    Listeria monocytogenes M7
+  0.03	2	0	S1	2559246	                    Listeria monocytogenes serotype 3a
+  0.03	2	2	S2	1386006	                      Listeria monocytogenes serotype 3a str. 88-1059
+  0.03	2	0	S1	2291968	                    Listeria monocytogenes serotype 3c
+  0.03	2	2	S2	1196195	                      Listeria monocytogenes serotype 3c str. 10-5027
+  0.01	1	1	S1	932920	                    Listeria monocytogenes SLCC2372
+  0.01	1	1	S1	1288295	                    Listeria monocytogenes 6179
+  0.01	1	1	S1	879090	                    Listeria monocytogenes SLCC7179
+  0.03	2	1	S	1642	                  Listeria innocua
+  0.01	1	1	S1	702455	                    Listeria innocua FSL J1-023
+  0.01	1	0	S	1638	                  Listeria ivanovii
+  0.01	1	1	S1	202752	                    Listeria ivanovii subsp. londoniensis
+  0.01	1	1	S	1643	                  Listeria welshimeri
+ 12.65	890	0	F	90964	              Staphylococcaceae
+ 12.65	890	15	G	1279	                Staphylococcus
+ 12.31	866	737	S	1280	                  Staphylococcus aureus
+  0.57	40	40	S1	869816	                    Staphylococcus aureus subsp. aureus JKD6159
+  0.24	17	17	S1	1381115	                    Staphylococcus aureus subsp. aureus Tager 104
+  0.16	11	5	S1	523796	                    Staphylococcus aureus subsp. aureus ST398
+  0.09	6	6	S2	1155084	                      Staphylococcus aureus subsp. aureus 71193
+  0.09	6	4	S1	93061	                    Staphylococcus aureus subsp. aureus NCTC 8325
+  0.03	2	2	S2	561307	                      Staphylococcus aureus subsp. aureus RN4220
+  0.09	6	6	S1	548473	                    Staphylococcus aureus subsp. aureus TCH60
+  0.07	5	5	S1	889933	                    Staphylococcus aureus subsp. aureus ECT-R 2
+  0.07	5	5	S1	273036	                    Staphylococcus aureus RF122
+  0.06	4	4	S1	948563	                    Staphylococcus aureus O46
+  0.06	4	4	S1	1074919	                    Staphylococcus aureus subsp. aureus ST228
+  0.04	3	3	S1	1323661	                    Staphylococcus aureus CA-347
+  0.04	3	3	S1	685039	                    Staphylococcus aureus subsp. aureus ED133
+  0.04	3	3	S1	548470	                    Staphylococcus aureus subsp. aureus MN8
+  0.03	2	2	S1	1028799	                    Staphylococcus aureus subsp. aureus VC40
+  0.03	2	2	S1	585143	                    Staphylococcus aureus subsp. aureus 55/2053
+  0.03	2	2	S1	1392476	                    Staphylococcus aureus subsp. aureus 6850
+  0.03	2	0	S1	1196216	                    Staphylococcus aureus subsp. aureus ST72
+  0.03	2	2	S2	1193576	                      Staphylococcus aureus subsp. aureus CN1
+  0.03	2	2	S1	1201010	                    Staphylococcus aureus subsp. aureus SA957
+  0.03	2	2	S1	1229492	                    Staphylococcus aureus 08BA02176
+  0.03	2	2	S1	282459	                    Staphylococcus aureus subsp. aureus MSSA476
+  0.01	1	1	S1	1343064	                    Staphylococcus aureus subsp. aureus ST772-MRSA-V
+  0.01	1	1	S1	985006	                    Staphylococcus aureus subsp. aureus LGA251
+  0.01	1	1	S1	93062	                    Staphylococcus aureus subsp. aureus COL
+  0.01	1	1	S1	681288	                    Staphylococcus aureus subsp. aureus ED98
+  0.01	1	1	S1	867914	                    Staphylococcus aureus LAC
+  0.01	1	1	S1	546342	                    Staphylococcus aureus subsp. aureus str. JKD6008
+  0.01	1	1	S1	158878	                    Staphylococcus aureus subsp. aureus Mu50
+  0.01	1	0	S1	367830	                    Staphylococcus aureus subsp. aureus USA300
+  0.01	1	1	S2	451516	                      Staphylococcus aureus subsp. aureus USA300_TCH1516
+  0.04	3	3	S	1654388	                  Staphylococcus schweitzeri
+  0.01	1	1	S	1282	                  Staphylococcus epidermidis
+  0.01	1	1	S	1283	                  Staphylococcus haemolyticus
+  0.01	1	1	S	2699836	                  Staphylococcus roterodami
+  0.01	1	1	S	1292	                  Staphylococcus warneri
+  0.01	1	1	S	308354	                  Staphylococcus simiae
+  0.01	1	1	S	29380	                  Staphylococcus caprae
+ 27.89	1962	2	O	186826	            Lactobacillales
+ 15.16	1067	3	F	33958	              Lactobacillaceae
+ 15.11	1063	20	G	2742598	                Limosilactobacillus
+ 14.82	1043	971	S	1613	                  Limosilactobacillus fermentum
+  0.64	45	45	S1	767453	                    Limosilactobacillus fermentum F-6
+  0.20	14	14	S1	1381124	                    Limosilactobacillus fermentum 3872
+  0.18	13	13	S1	334390	                    Limosilactobacillus fermentum IFO 3956
+  0.01	1	0	G	2767874	                Acetilactobacillus
+  0.01	1	1	S	1720083	                  Acetilactobacillus jinshanensis
+ 12.66	891	0	F	81852	              Enterococcaceae
+ 12.66	891	6	G	1350	                Enterococcus
+ 12.45	876	759	S	1351	                  Enterococcus faecalis
+  0.38	27	27	S1	1206105	                    Enterococcus faecalis D32
+  0.36	25	25	S1	565651	                    Enterococcus faecalis ARO1/DG
+  0.21	15	15	S1	1201292	                    Enterococcus faecalis ATCC 29212
+  0.17	12	12	S1	699186	                    Enterococcus faecalis R712
+  0.17	12	12	S1	1287066	                    Enterococcus faecalis DENG1
+  0.13	9	9	S1	474186	                    Enterococcus faecalis OG1RF
+  0.11	8	8	S1	936153	                    Enterococcus faecalis 62
+  0.09	6	6	S1	1157365	                    Enterococcus faecalis EnGen0107
+  0.04	3	3	S1	226185	                    Enterococcus faecalis V583
+  0.07	5	5	S	1352	                  Enterococcus faecium
+  0.01	1	1	S	2005703	                  Enterococcus wangshanyuanii
+  0.01	1	1	S	37734	                  Enterococcus casseliflavus
+  0.01	1	1	S	44008	                  Enterococcus cecorum
+  0.01	1	1	S	53346	                  Enterococcus mundtii
+  0.03	2	0	F	1300	              Streptococcaceae
+  0.01	1	0	G	1301	                Streptococcus
+  0.01	1	1	S	1329	                  Streptococcus canis
+  0.01	1	0	G	1357	                Lactococcus
+  0.01	1	1	S	2419773	                  Lactococcus allomyrinae
+ 18.93	1332	0	P	1224	      Proteobacteria
+ 18.93	1332	0	C	1236	        Gammaproteobacteria
+ 13.54	953	0	O	91347	          Enterobacterales
+ 13.54	953	6	F	543	            Enterobacteriaceae
+  7.02	494	10	G	590	              Salmonella
+  6.88	484	36	S	28901	                Salmonella enterica
+  5.87	413	81	S1	59201	                  Salmonella enterica subsp. enterica
+  1.04	73	63	S2	90371	                    Salmonella enterica subsp. enterica serovar Typhimurium
+  0.04	3	3	S3	1454647	                      Salmonella enterica subsp. enterica serovar Typhimurium str. USDA-ARS-USMARC-1810
+  0.01	1	1	S3	1454636	                      Salmonella enterica subsp. enterica serovar Typhimurium str. USDA-ARS-USMARC-1896
+  0.01	1	1	S3	1620419	                      Salmonella enterica subsp. enterica serovar Typhimurium var. 5-
+  0.01	1	1	S3	1454644	                      Salmonella enterica subsp. enterica serovar Typhimurium str. CDC 2009K-1640
+  0.01	1	1	S3	1454643	                      Salmonella enterica subsp. enterica serovar Typhimurium str. CDC 2011K-1702
+  0.01	1	1	S3	1454640	                      Salmonella enterica subsp. enterica serovar Typhimurium str. CDC H2662
+  0.01	1	1	S3	1454638	                      Salmonella enterica subsp. enterica serovar Typhimurium str. USDA-ARS-USMARC-1898
+  0.01	1	1	S3	568709	                      Salmonella enterica subsp. enterica serovar Typhimurium str. DT2
+  0.48	34	32	S2	149539	                    Salmonella enterica subsp. enterica serovar Enteritidis
+  0.01	1	1	S3	1412470	                      Salmonella enterica subsp. enterica serovar Enteritidis str. EC20120008
+  0.01	1	1	S3	1412471	                      Salmonella enterica subsp. enterica serovar Enteritidis str. EC20120009
+  0.24	17	0	S2	1242085	                    Salmonella enterica subsp. enterica serovar Macclesfield
+  0.24	17	17	S3	1242107	                      Salmonella enterica subsp. enterica serovar Macclesfield str. S-1643
+  0.24	17	15	S2	90370	                    Salmonella enterica subsp. enterica serovar Typhi
+  0.03	2	2	S3	1132507	                      Salmonella enterica subsp. enterica serovar Typhi str. P-stx-12
+  0.21	15	15	S2	28150	                    Salmonella enterica subsp. enterica serovar Senftenberg
+  0.16	11	6	S2	58712	                    Salmonella enterica subsp. enterica serovar Anatum
+  0.03	2	2	S3	1399029	                      Salmonella enterica subsp. enterica serovar Anatum str. CFSAN003961
+  0.03	2	2	S3	1454583	                      Salmonella enterica subsp. enterica serovar Anatum str. USDA-ARS-USMARC-1783
+  0.01	1	1	S3	1454596	                      Salmonella enterica subsp. enterica serovar Anatum str. USDA-ARS-USMARC-1781
+  0.11	8	0	S2	108619	                    Salmonella enterica subsp. enterica serovar Newport
+  0.03	2	2	S3	796730	                      Salmonella enterica subsp. enterica serovar Newport str. CVM 22425
+  0.03	2	2	S3	930779	                      Salmonella enterica subsp. enterica serovar Newport str. Levine 15
+  0.01	1	1	S3	796731	                      Salmonella enterica subsp. enterica serovar Newport str. CVM 21538
+  0.01	1	1	S3	796732	                      Salmonella enterica subsp. enterica serovar Newport str. CVM 22513
+  0.01	1	1	S3	1454614	                      Salmonella enterica subsp. enterica serovar Newport str. CDC 2012K-0938
+  0.01	1	1	S3	858306	                      Salmonella enterica subsp. enterica serovar Newport str. CVM N18486
+  0.10	7	7	S2	2583588	                    Salmonella enterica subsp. enterica serovar 1,4,[5],12:i:-
+  0.10	7	0	S2	1242080	                    Salmonella enterica subsp. enterica serovar Djakarta
+  0.10	7	7	S3	1242091	                      Salmonella enterica subsp. enterica serovar Djakarta str. S-1087
+  0.10	7	6	S2	119912	                    Salmonella enterica subsp. enterica serovar Choleraesuis
+  0.01	1	1	S3	321314	                      Salmonella enterica subsp. enterica serovar Choleraesuis str. SC-B67
+  0.09	6	2	S2	90105	                    Salmonella enterica subsp. enterica serovar Saintpaul
+  0.06	4	4	S3	702982	                      Salmonella enterica subsp. enterica serovar Saintpaul str. SARA26
+  0.07	5	1	S2	595	                    Salmonella enterica subsp. enterica serovar Infantis
+  0.06	4	4	S3	596155	                      Salmonella enterica subsp. enterica serovar Infantis str. SARB27
+  0.07	5	1	S2	58096	                    Salmonella enterica subsp. enterica serovar Bareilly
+  0.03	2	2	S3	1182174	                      Salmonella enterica subsp. enterica serovar Bareilly str. CFSAN000669
+  0.01	1	1	S3	1208622	                      Salmonella enterica subsp. enterica serovar Bareilly str. CFSAN001118
+  0.01	1	1	S3	1182181	                      Salmonella enterica subsp. enterica serovar Bareilly str. CFSAN000952
+  0.07	5	1	S2	192954	                    Salmonella enterica subsp. enterica serovar Mbandaka
+  0.06	4	4	S3	984237	                      Salmonella enterica subsp. enterica serovar Mbandaka str. ATCC 51958
+  0.07	5	5	S2	286783	                    Salmonella enterica subsp. enterica serovar Indiana
+  0.07	5	5	S2	1151001	                    Salmonella enterica subsp. enterica serovar Napoli
+  0.07	5	2	S2	611	                    Salmonella enterica subsp. enterica serovar Heidelberg
+  0.01	1	1	S3	1029997	                      Salmonella enterica subsp. enterica serovar Heidelberg str. SARA35
+  0.01	1	1	S3	1160717	                      Salmonella enterica subsp. enterica serovar Heidelberg str. B182
+  0.01	1	1	S3	1271864	                      Salmonella enterica subsp. enterica serovar Heidelberg str. CFSAN002069
+  0.06	4	2	S2	286782	                    Salmonella enterica subsp. enterica serovar Stanleyville
+  0.03	2	2	S3	1194159	                      Salmonella enterica subsp. enterica serovar Stanleyville str. CFSAN000624
+  0.06	4	0	S2	29482	                    Salmonella enterica subsp. enterica serovar Abony
+  0.06	4	4	S3	1029983	                      Salmonella enterica subsp. enterica serovar Abony str. 0014
+  0.06	4	2	S2	594	                    Salmonella enterica subsp. enterica serovar Gallinarum
+  0.01	1	1	S3	550538	                      Salmonella enterica subsp. enterica serovar Gallinarum str. 287/91
+  0.01	1	1	S3	909947	                      Salmonella enterica subsp. enterica serovar Gallinarum str. SG9
+  0.06	4	2	S2	54388	                    Salmonella enterica subsp. enterica serovar Paratyphi A
+  0.03	2	2	S3	941189	                      Salmonella enterica subsp. enterica serovar Paratyphi A str. ATCC 11511
+  0.06	4	4	S2	358771	                    Salmonella enterica subsp. enterica serovar Kedougou
+  0.06	4	1	S2	57045	                    Salmonella enterica subsp. enterica serovar Paratyphi B
+  0.03	2	2	S3	1016998	                      Salmonella enterica subsp. enterica serovar Paratyphi B str. SPB7
+  0.01	1	1	S3	224729	                      Salmonella enterica subsp. enterica serovar Java
+  0.06	4	4	S2	149388	                    Salmonella enterica subsp. enterica serovar Mikawasima
+  0.06	4	2	S2	486994	                    Salmonella enterica subsp. enterica serovar Hvittingfoss
+  0.03	2	2	S3	1242097	                      Salmonella enterica subsp. enterica serovar Hvittingfoss str. SA20014981
+  0.06	4	0	S2	1242079	                    Salmonella enterica subsp. enterica serovar Apapa
+  0.06	4	4	S3	1242088	                      Salmonella enterica subsp. enterica serovar Apapa str. SA20060561
+  0.04	3	3	S2	593905	                    Salmonella enterica subsp. enterica serovar Corvallis
+  0.04	3	0	S2	1243590	                    Salmonella enterica subsp. enterica serovar Quebec
+  0.04	3	3	S3	1243591	                      Salmonella enterica subsp. enterica serovar Quebec str. S-1267
+  0.04	3	0	S2	260368	                    Salmonella enterica subsp. enterica serovar Bergen
+  0.04	3	3	S3	1240708	                      Salmonella enterica subsp. enterica serovar Bergen str. ST350
+  0.04	3	3	S2	57743	                    Salmonella enterica subsp. enterica serovar Weltevreden
+  0.03	2	2	S2	1243585	                    Salmonella enterica subsp. enterica serovar Ouakam
+  0.03	2	2	S2	28142	                    Salmonella enterica subsp. enterica serovar Berta
+  0.03	2	0	S2	915158	                    Salmonella enterica subsp. enterica serovar Manchester
+  0.03	2	2	S3	1242108	                      Salmonella enterica subsp. enterica serovar Manchester str. ST278
+  0.03	2	2	S2	192955	                    Salmonella enterica subsp. enterica serovar Kentucky
+  0.03	2	1	S2	211968	                    Salmonella enterica subsp. enterica serovar Albany
+  0.01	1	1	S3	1173798	                      Salmonella enterica subsp. enterica serovar Albany str. ATCC 51960
+  0.03	2	0	S2	913076	                    Salmonella enterica subsp. enterica serovar Johannesburg
+  0.03	2	2	S3	1242101	                      Salmonella enterica subsp. enterica serovar Johannesburg str. ST203
+  0.03	2	0	S2	149386	                    Salmonella enterica subsp. enterica serovar Chester
+  0.03	2	2	S3	941190	                      Salmonella enterica subsp. enterica serovar Chester str. ATCC 11997
+  0.03	2	2	S2	149385	                    Salmonella enterica subsp. enterica serovar Hadar
+  0.03	2	1	S2	143221	                    Salmonella enterica subsp. enterica serovar Tennessee
+  0.01	1	1	S3	1003191	                      Salmonella enterica subsp. enterica serovar Tennessee str. TXSC_TXSC08-19
+  0.03	2	2	S2	28144	                    Salmonella enterica subsp. enterica serovar Derby
+  0.03	2	2	S2	2021403	                    Salmonella enterica subsp. enterica serovar Adjame
+  0.03	2	2	S2	340188	                    Salmonella enterica subsp. enterica serovar Cerro
+  0.03	2	2	S2	58097	                    Salmonella enterica subsp. enterica serovar Bovismorbificans
+  0.03	2	2	S2	58101	                    Salmonella enterica subsp. enterica serovar Waycross
+  0.01	1	1	S2	600	                    Salmonella enterica subsp. enterica serovar Thompson
+  0.01	1	1	S2	487004	                    Salmonella enterica subsp. enterica serovar Uganda
+  0.01	1	1	S2	440524	                    Salmonella enterica subsp. enterica serovar 4,[5],12:i:-
+  0.01	1	1	S2	1077085	                    Salmonella enterica subsp. enterica serovar Fresno
+  0.01	1	0	S2	436295	                    Salmonella enterica subsp. enterica serovar Poona
+  0.01	1	1	S3	1124962	                      Salmonella enterica subsp. enterica serovar Poona str. ATCC BAA-1673
+  0.01	1	0	S2	1242078	                    Salmonella enterica subsp. enterica serovar Antsalova
+  0.01	1	1	S3	1242087	                      Salmonella enterica subsp. enterica serovar Antsalova str. S01-0511
+  0.01	1	1	S2	605	                    Salmonella enterica subsp. enterica serovar Pullorum
+  0.01	1	0	S2	1242081	                    Salmonella enterica subsp. enterica serovar Hillingdon
+  0.01	1	1	S3	1242096	                      Salmonella enterica subsp. enterica serovar Hillingdon str. N1529-D3
+  0.01	1	0	S2	1242084	                    Salmonella enterica subsp. enterica serovar Krefeld
+  0.01	1	1	S3	1242106	                      Salmonella enterica subsp. enterica serovar Krefeld str. SA20030536
+  0.01	1	0	S2	28146	                    Salmonella enterica subsp. enterica serovar Moscow
+  0.01	1	1	S3	1243579	                      Salmonella enterica subsp. enterica serovar Moscow str. S-1843
+  0.01	1	0	S2	1243577	                    Salmonella enterica subsp. enterica serovar Milwaukee
+  0.01	1	1	S3	1243578	                      Salmonella enterica subsp. enterica serovar Milwaukee str. SA19950795
+  0.01	1	0	S2	1243583	                    Salmonella enterica subsp. enterica serovar Onderstepoort
+  0.01	1	1	S3	1243584	                      Salmonella enterica subsp. enterica serovar Onderstepoort str. SA20060086
+  0.01	1	1	S2	1962641	                    Salmonella enterica subsp. enterica serovar Birkenhead
+  0.01	1	1	S2	1967643	                    Salmonella enterica subsp. enterica serovar Albert
+  0.01	1	1	S2	2024273	                    Salmonella enterica subsp. enterica serovar Sundsvall
+  0.01	1	1	S2	2564310	                    Salmonella enterica subsp. enterica serovar Carmel
+  0.01	1	1	S2	2926665	                    Salmonella enterica subsp. enterica serovar Abeokuta
+  0.01	1	0	S2	181798	                    Salmonella enterica subsp. enterica serovar Sloterdijk
+  0.01	1	1	S3	938141	                      Salmonella enterica subsp. enterica serovar Sloterdijk str. ATCC 15791
+  0.01	1	1	S2	149390	                    Salmonella enterica subsp. enterica serovar London
+  0.01	1	0	S2	115981	                    Salmonella enterica subsp. enterica serovar Montevideo
+  0.01	1	1	S3	1454603	                      Salmonella enterica subsp. enterica serovar Montevideo str. USDA-ARS-USMARC-1903
+  0.01	1	0	S2	57046	                    Salmonella enterica subsp. enterica serovar Paratyphi C
+  0.01	1	1	S3	476213	                      Salmonella enterica subsp. enterica serovar Paratyphi C str. RKS4594
+  0.01	1	1	S2	57741	                    Salmonella enterica subsp. enterica serovar Blockley
+  0.01	1	1	S2	224727	                    Salmonella enterica subsp. enterica serovar Kottbus
+  0.01	1	1	S2	134047	                    Salmonella enterica subsp. enterica serovar Bredeney
+  0.41	29	5	S1	59202	                  Salmonella enterica subsp. salamae
+  0.24	17	0	S2	1243601	                    Salmonella enterica subsp. salamae serovar 55:k:z39
+  0.24	17	17	S3	1243602	                      Salmonella enterica subsp. salamae serovar 55:k:z39 str. 1315K
+  0.09	6	6	S2	2577863	                    Salmonella enterica subsp. salamae serovar 56:z10:e,n,x
+  0.01	1	1	S2	2500152	                    Salmonella enterica subsp. salamae serovar 42:r:-
+  0.04	3	1	S1	59203	                  Salmonella enterica subsp. arizonae
+  0.03	2	2	S2	41514	                    Salmonella enterica subsp. arizonae serovar 62:z4,z23:-
+  0.03	2	0	S1	59208	                  Salmonella enterica subsp. VII
+  0.03	2	2	S2	41520	                    Salmonella enterica subsp. VII serovar 1,40:g,z51:--
+  0.01	1	0	S1	59204	                  Salmonella enterica subsp. diarizonae
+  0.01	1	0	S2	1243615	                    Salmonella enterica subsp. diarizonae serovar 65:c:z
+  0.01	1	1	S3	1243616	                      Salmonella enterica subsp. diarizonae serovar 65:c:z str. SA20044251
+  6.32	445	3	G	561	              Escherichia
+  6.20	436	260	S	562	                Escherichia coli
+  0.37	26	23	S1	83334	                  Escherichia coli O157:H7
+  0.01	1	1	S2	155864	                    Escherichia coli O157:H7 str. EDL933
+  0.01	1	1	S2	386585	                    Escherichia coli O157:H7 str. Sakai
+  0.01	1	1	S2	1328859	                    Escherichia coli O157:H7 str. SS17
+  0.17	12	12	S1	1045010	                  Escherichia coli O157
+  0.13	9	3	S1	83333	                  Escherichia coli K-12
+  0.04	3	3	S2	511145	                    Escherichia coli str. K-12 substr. MG1655
+  0.04	3	3	S2	879462	                    Escherichia coli str. K-12 substr. MG1655star
+  0.11	8	0	S1	861906	                  Escherichia coli O44:H18
+  0.11	8	8	S2	216592	                    Escherichia coli 042
+  0.11	8	8	S1	2048777	                  Escherichia coli O15:H11
+  0.09	6	6	S1	2848144	                  Escherichia coli O158:H23
+  0.09	6	6	S1	2773707	                  Escherichia coli O19:H7
+  0.09	6	6	S1	1446746	                  Escherichia coli O6:H16
+  0.07	5	5	S1	1055538	                  Escherichia coli O145
+  0.06	4	4	S1	2773705	                  Escherichia coli O18ac:H14
+  0.06	4	3	S1	244320	                  Escherichia coli O55:H7
+  0.01	1	1	S2	701177	                    Escherichia coli O55:H7 str. CB9615
+  0.06	4	4	S1	1358422	                  Escherichia coli PCN061
+  0.06	4	4	S1	1412834	                  Escherichia coli FAP1
+  0.04	3	3	S1	585397	                  Escherichia coli ED1a
+  0.04	3	2	S1	1038927	                  Escherichia coli O104:H4
+  0.01	1	1	S2	1133852	                    Escherichia coli O104:H4 str. 2011C-3493
+  0.04	3	3	S1	2778657	                  Escherichia coli O9:H10
+  0.03	2	2	S1	2048780	                  Escherichia coli O25:H16
+  0.03	2	2	S1	2027293	                  Escherichia coli O8:H8
+  0.03	2	2	S1	2048781	                  Escherichia coli O27:H7
+  0.03	2	2	S1	2079157	                  Escherichia coli O2:H1
+  0.03	2	2	S1	2491679	                  Escherichia coli O22:H8
+  0.03	2	2	S1	1329907	                  Escherichia coli APEC IMT5155
+  0.03	2	2	S1	2603836	                  Escherichia coli O10:H32
+  0.03	2	2	S1	1050617	                  Escherichia coli UMNF18
+  0.03	2	2	S1	2605619	                  Escherichia coli O16:H48
+  0.03	2	2	S1	2773706	                  Escherichia coli O68:H12
+  0.03	2	2	S1	930406	                  Escherichia coli O157:H16
+  0.03	2	2	S1	869729	                  Escherichia coli UM146
+  0.03	2	1	S1	1078034	                  Escherichia coli O145:H28
+  0.01	1	1	S2	1248902	                    Escherichia coli O145:H28 str. RM13514
+  0.03	2	2	S1	409438	                  Escherichia coli SE11
+  0.01	1	1	S1	244319	                  Escherichia coli O26:H11
+  0.01	1	1	S1	991919	                  Escherichia coli O145:NM
+  0.01	1	1	S1	481805	                  Escherichia coli ATCC 8739
+  0.01	1	0	S1	1055536	                  Escherichia coli O103
+  0.01	1	1	S2	1055540	                    Escherichia coli O103 str. RM8385
+  0.01	1	1	S1	413997	                  Escherichia coli B str. REL606
+  0.01	1	1	S1	1441627	                  Escherichia coli str. Sanji
+  0.01	1	1	S1	1446707	                  Escherichia coli O25:NM
+  0.01	1	0	S1	1603259	                  Escherichia coli O139:H28
+  0.01	1	1	S2	331111	                    Escherichia coli O139:H28 str. E24377A
+  0.01	1	0	S1	376725	                  Escherichia coli O103:H2
+  0.01	1	1	S2	585395	                    Escherichia coli O103:H2 str. 12009
+  0.01	1	1	S1	362663	                  Escherichia coli 536
+  0.01	1	1	S1	2072463	                  Escherichia coli O78
+  0.01	1	0	S1	2233553	                  Escherichia coli O43
+  0.01	1	1	S2	1055541	                    Escherichia coli O43 str. RM10042
+  0.01	1	1	S1	2605620	                  Escherichia coli O80:H26
+  0.01	1	1	S1	2763104	                  Escherichia coli O150:H6
+  0.01	1	1	S1	585034	                  Escherichia coli IAI1
+  0.01	1	1	S1	183192	                  Escherichia coli O157:H-
+  0.01	1	1	S1	2778653	                  Escherichia coli O112ab:H8
+  0.01	1	1	S1	2778654	                  Escherichia coli O152:H23
+  0.01	1	1	S1	2778655	                  Escherichia coli O167:H26
+  0.01	1	1	S1	2778656	                  Escherichia coli O20:H12
+  0.01	1	1	S1	2810404	                  Escherichia coli O7:H4
+  0.01	1	1	S1	2810407	                  Escherichia coli O126:H45
+  0.01	1	1	S1	2810409	                  Escherichia coli H20
+  0.01	1	1	S1	2848143	                  Escherichia coli O85:H1
+  0.01	1	1	S1	2848145	                  Escherichia coli O170:H18
+  0.01	1	1	S1	2861805	                  Escherichia coli O139:H1
+  0.01	1	1	S1	2861806	                  Escherichia coli O141:H4
+  0.01	1	1	S1	2874051	                  Escherichia coli O99:H6
+  0.01	1	1	S1	595495	                  Escherichia coli KO11FL
+  0.01	1	1	S1	991915	                  Escherichia coli O121:H19
+  0.01	1	1	S1	941323	                  Escherichia coli VR50
+  0.01	1	1	S1	941280	                  Escherichia coli O25b:H4
+  0.01	1	1	S1	758831	                  Escherichia coli ECC-1470
+  0.01	1	1	S1	745156	                  Escherichia coli 1303
+  0.01	1	0	S1	685037	                  Escherichia coli O83:H1
+  0.01	1	1	S2	685038	                    Escherichia coli O83:H1 str. NRG 857C
+  0.01	1	1	S1	585057	                  Escherichia coli IAI39
+  0.01	1	1	S1	696406	                  Escherichia coli UMNK88
+  0.04	3	3	S	208962	                Escherichia albertii
+  0.03	2	0	G1	2608889	                unclassified Escherichia
+  0.03	2	2	S	2044467	                  Escherichia sp. E4742
+  0.01	1	1	S	1499973	                Escherichia marmotae
+  0.04	3	0	F1	2890311	              Klebsiella/Raoultella group
+  0.03	2	0	G	570	                Klebsiella
+  0.03	2	2	S	573	                  Klebsiella pneumoniae
+  0.01	1	0	G	160674	                Raoultella
+  0.01	1	1	S	54291	                  Raoultella ornithinolytica
+  0.03	2	0	G	620	              Shigella
+  0.03	2	2	S	623	                Shigella flexneri
+  0.01	1	0	G	547	              Enterobacter
+  0.01	1	1	S	539813	                Enterobacter mori
+  0.01	1	0	G	1330547	              Kosakonia
+  0.01	1	0	G1	2632876	                unclassified Kosakonia
+  0.01	1	1	S	2067958	                  Kosakonia sp. MUSA4
+  0.01	1	0	G	579	              Kluyvera
+  0.01	1	1	S	51288	                Kluyvera ascorbata
+  5.39	379	0	O	72274	          Pseudomonadales
+  5.39	379	0	F	135621	            Pseudomonadaceae
+  5.39	379	8	G	286	              Pseudomonas
+  5.17	364	0	G1	136841	                Pseudomonas aeruginosa group
+  5.17	364	290	S	287	                  Pseudomonas aeruginosa
+  0.16	11	11	S1	381754	                    Pseudomonas aeruginosa PA7
+  0.13	9	9	S1	1400868	                    Pseudomonas aeruginosa VRFPA04
+  0.09	6	6	S1	1457392	                    Pseudomonas aeruginosa PA96
+  0.09	6	6	S1	1009714	                    Pseudomonas aeruginosa PAK
+  0.07	5	5	S1	798130	                    Pseudomonas aeruginosa 39016
+  0.06	4	4	S1	1280938	                    Pseudomonas aeruginosa B136-33
+  0.06	4	4	S1	1448140	                    Pseudomonas aeruginosa YL84
+  0.06	4	4	S1	1415629	                    Pseudomonas aeruginosa MTB-1
+  0.06	4	4	S1	1408271	                    Pseudomonas aeruginosa LES400
+  0.04	3	3	S1	1408272	                    Pseudomonas aeruginosa LES431
+  0.03	2	2	S1	557722	                    Pseudomonas aeruginosa LESB58
+  0.03	2	2	S1	1093787	                    Pseudomonas aeruginosa DK2
+  0.03	2	2	S1	1408277	                    Pseudomonas aeruginosa LESlike7
+  0.03	2	2	S1	1193501	                    Pseudomonas aeruginosa SJTD-1
+  0.03	2	2	S1	1051003	                    Pseudomonas aeruginosa 19BR
+  0.03	2	2	S1	1352354	                    Pseudomonas aeruginosa PAO581
+  0.01	1	1	S1	941193	                    Pseudomonas aeruginosa M18
+  0.01	1	1	S1	208964	                    Pseudomonas aeruginosa PAO1
+  0.01	1	1	S1	1408276	                    Pseudomonas aeruginosa LESlike5
+  0.01	1	1	S1	1408275	                    Pseudomonas aeruginosa LESlike4
+  0.01	1	1	S1	910265	                    Pseudomonas aeruginosa C-NN2
+  0.01	1	1	S1	1352355	                    Pseudomonas aeruginosa c7447m
+  0.04	3	0	G1	196821	                unclassified Pseudomonas
+  0.01	1	1	S	2879114	                  Pseudomonas sp. HS-18
+  0.01	1	1	S	1758730	                  Pseudomonas sp. BIOMIG1BAC
+  0.01	1	1	S	2054915	                  Pseudomonas sp. 09C 129
+  0.01	1	1	S	1931241	                Pseudomonas phragmitis
+  0.01	1	0	G1	136842	                Pseudomonas chlororaphis group
+  0.01	1	0	S	587753	                  Pseudomonas chlororaphis
+  0.01	1	1	S1	333	                    Pseudomonas chlororaphis subsp. chlororaphis
+  0.01	1	0	G1	136843	                Pseudomonas fluorescens group
+  0.01	1	1	S	380021	                  Pseudomonas protegens
+  0.01	1	0	G1	136845	                Pseudomonas putida group
+  0.01	1	1	S	78327	                  Pseudomonas mosselii
+  5.26	370	0	D	2759	    Eukaryota
+  5.26	370	0	D1	33154	      Opisthokonta
+  5.26	370	0	K	4751	        Fungi
+  5.26	370	0	K1	451864	          Dikarya
+  3.04	214	0	P	4890	            Ascomycota
+  3.04	214	0	P1	716545	              saccharomyceta
+  3.04	214	0	P2	147537	                Saccharomycotina
+  3.04	214	0	C	4891	                  Saccharomycetes
+  3.04	214	0	O	4892	                    Saccharomycetales
+  3.04	214	0	F	4893	                      Saccharomycetaceae
+  3.04	214	0	G	4930	                        Saccharomyces
+  3.04	214	208	S	4932	                          Saccharomyces cerevisiae
+  0.04	3	3	S1	468558	                            Saccharomyces cerevisiae YJM326
+  0.01	1	1	S1	1294319	                            Saccharomyces cerevisiae YJM682
+  0.01	1	1	S1	1294374	                            Saccharomyces cerevisiae YJM1444
+  0.01	1	1	S1	1294385	                            Saccharomyces cerevisiae YJM1573
+  2.22	156	0	P	5204	            Basidiomycota
+  2.22	156	0	P1	5302	              Agaricomycotina
+  2.22	156	0	C	155616	                Tremellomycetes
+  2.22	156	0	O	5234	                  Tremellales
+  2.22	156	0	F	1884633	                    Cryptococcaceae
+  2.22	156	0	G	5206	                      Cryptococcus
+  2.22	156	0	G1	1897064	                        Cryptococcus neoformans species complex
+  2.22	156	0	S	5207	                          Cryptococcus neoformans
+  1.18	83	35	S1	40410	                            Cryptococcus neoformans var. neoformans
+  0.40	28	28	S2	283643	                              Cryptococcus neoformans var. neoformans B-3501A
+  0.28	20	20	S2	214684	                              Cryptococcus neoformans var. neoformans JEC21
+  1.04	73	0	S1	178876	                            Cryptococcus neoformans var. grubii
+  1.04	73	73	S2	235443	                              Cryptococcus neoformans var. grubii H99
