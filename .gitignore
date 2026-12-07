@@ -1,6 +1,5 @@
 # ----- Environment files ----- #
 __pycache__/
-LICENSE
 
 # ----- Hidden files/directories ----- #
 .ipynb_checkpoints/
@@ -28,9 +27,10 @@ report.html
 .snakemake_timestamp
 
 # ----- Real data files ----- #
-config/Duke_ONT_Samples.tsv
+config/Duke_ONT_*.tsv
 config/config.hpc.yaml
 config/private.config
+/results
 results/*
 
 # ----- Test data files ----- #
