@@ -7,7 +7,7 @@ set -euo pipefail
 
 mkdir -p logs
 
-source ~/miniforge3/etc/profile.d/conda.sh
+source "$(conda info --base)/etc/profile.d/conda.sh"
 conda activate snakemake
 
 nohup snakemake \

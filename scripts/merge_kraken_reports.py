@@ -3,7 +3,7 @@
 
 Species abundance comes from the Kraken2 report directly, NOT from Bracken. Bracken
 re-estimates abundance using a k-mer distribution built for a fixed read length, and
-the longest distribution available in HPC Kraken2 database is 250 bp while this cohort's
+the longest distribution available in the HPC Kraken2 database is 250 bp while this cohort's
 mean read lengths run 543 bp - 5,934 bp (a 10.9x spread across samples, with per-sample
 SD often exceeding the mean). Applying a 150/250 bp model to multi-kilobase reads
 assumes far more classification ambiguity than long reads actually have, so Bracken

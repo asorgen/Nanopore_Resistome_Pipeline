@@ -7,7 +7,8 @@
 
 set -euo pipefail
 
-SMOKE_DIR="<project_dir>/HCT_Gut_Resistome_Study/Nanopore_Resistome_Pipeline/tests/data/smoke"
+# Run (or sbatch) from anywhere inside the cloned repo; output goes to tests/data/smoke/.
+SMOKE_DIR="$(git rev-parse --show-toplevel)/tests/data/smoke"
 TMPFILE="${SMOKE_DIR}/Zymo-GridION-EVEN-BB-SN.fq.gz"
 OUT="${SMOKE_DIR}/smoke_test.fastq.gz"
 

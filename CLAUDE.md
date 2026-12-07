@@ -3,7 +3,7 @@
 ## Snakemake Version and Environment
 
 - **Snakemake version**: 9.22.0 (spec: ≥9.0, <10; pinned in `envs/snakemake.yaml`)
-- **Conda environment**: `snakemake` — created 2026-06-05, lives in `~/miniforge3/envs/snakemake`
+- **Conda environment**: `snakemake` — created 2026-06-05, lives in `$(conda info --base)/envs/snakemake`
 - **SLURM executor**: `snakemake-executor-plugin-slurm` 2.7.1 (pip-installed into the snakemake env)
 
 ### First-time setup (if env doesn't exist)
@@ -19,7 +19,7 @@ pip install snakemake-executor-plugin-slurm
 ### Activate before any snakemake command
 
 ```bash
-source ~/miniforge3/etc/profile.d/conda.sh
+source "$(conda info --base)/etc/profile.d/conda.sh"
 conda activate snakemake
 ```
 
@@ -106,7 +106,7 @@ already-finished ones — once the shell text changes. Pass
 | `samples` | `config/samples.tsv` | `config/Duke_ONT_Samples.tsv` |
 | `host_removal.reference` | `tests/data/refs/smoke_host.fa` | GRCh38.p14.fa (full HPC path — see file) |
 | `host_removal.threads` | 4 | 8 |
-| `taxonomy.kraken2_db` | `""` (dry-run only — DB too large for CI) | HPC Kraken2 database (full HPC path — see file) |
+| `taxonomy.kraken2_db` | `""` (dry-run only — DB too large for CI) | HPC Kraken2 database (full path — see file) |
 
 Snakemake merges configfiles — `config.hpc.yaml` overrides only the keys it specifies. The SLURM wrapper (`run_pipeline.sh`) passes both:
 
@@ -126,7 +126,7 @@ Nanopore_Resistome_Pipeline/
 ├── config/
 │   ├── config.yaml         # main config (edit to switch smoke ↔ production)
 │   ├── samples.tsv         # smoke-test sample sheet
-│   └── Duke_ONT_Samples.tsv  # real HCT samples (14 samples, Duke ONT cohort)
+│   └── Duke_ONT_*.tsv      # real HCT sample sheets (gitignored)
 ├── rules/
 │   ├── common.smk          # pandas sample loading; SAMPLES list; get_fastq()
 │   ├── pre_qc.smk          # nanoplot + parse_qc (QC sink rule)
@@ -177,7 +177,7 @@ Nanopore_Resistome_Pipeline/
 ## GRCh38 Reference Location (HPC)
 
 ```
-<project_dir>/HCT_Gut_Resistome_Study/HCT_Gut_Resistome_Sequence_Processing/databases/GRCh38/GRCh38.p14.fa
+<project_dir>/HCT_Gut_Resistome_Sequence_Processing/databases/GRCh38/GRCh38.p14.fa   (full path in config/config.hpc.yaml, gitignored)
 ```
 
 ---

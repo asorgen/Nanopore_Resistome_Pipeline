@@ -97,7 +97,7 @@ Kraken2 database's precomputed k-mer distribution at a *fixed* read length
 — a parameter that assumes short, uniform-length reads. HCT ONT reads are
 long and variable (median ~3–4 kb post-trim), which doesn't fit this
 model. `bracken_read_length: 150` is used because it's the longest k-mer
-distribution available in `HPC Kraken2 database`, not because it's a correct
+distribution available in the HPC Kraken2 database, not because it's a correct
 match for the input. This is a known approximation, not a bug — a
 long-read-native reassignment tool (unavailable in this database) would be
 the more correct fix. To reduce reliance on this approximation, a second,

@@ -11,7 +11,7 @@ rule kraken2:
         db=config["taxonomy"]["kraken2_db"],
     threads: config["taxonomy"]["threads"]
     resources:
-        # HPC Kraken2 database's hash.k2d is ~71 GB; Kraken2 loads the full hash table
+        # The HPC Kraken2 database's hash.k2d is ~71 GB; Kraken2 loads the full hash table
         # into RAM, so mem_mb must comfortably exceed that.
         mem_mb=98304,
         runtime=240,
@@ -29,7 +29,7 @@ rule kraken2_all:
 
 # Bracken read length is a short-read parameter (kmer distribution at fixed length);
 # HCT ONT reads are long (median 398 bp - 4.7 kb pre-trim, varying widely by sample).
-# HPC Kraken2 database actually ships 100/150/200/250-mer distributions, so 250 is the
+# The HPC Kraken2 database actually ships 100/150/200/250-mer distributions, so 250 is the
 # longest available -- an earlier version of this comment wrongly claimed 150 was.
 # Even 250 is far below most samples' read lengths, so Bracken abundance on this data
 # remains a compromise; see METHODS.md.
