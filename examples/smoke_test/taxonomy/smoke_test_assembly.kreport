@@ -1,0 +1,49 @@
+100.00	32	0	R	1	root
+100.00	32	0	R1	131567	  cellular organisms
+100.00	32	0	D	2	    Bacteria
+ 90.62	29	0	D1	1783272	      Terrabacteria group
+ 90.62	29	0	P	1239	        Firmicutes
+ 90.62	29	0	C	91061	          Bacilli
+ 75.00	24	0	O	1385	            Bacillales
+ 34.38	11	0	F	186817	              Bacillaceae
+ 34.38	11	0	G	1386	                Bacillus
+ 31.25	10	1	G1	653685	                  Bacillus subtilis group
+ 21.88	7	4	S	1423	                    Bacillus subtilis
+  9.38	3	0	S1	135461	                      Bacillus subtilis subsp. subtilis
+  6.25	2	2	S2	1052588	                        Bacillus subtilis subsp. subtilis str. RO-NN-1
+  3.12	1	0	S2	535025	                        Bacillus subtilis subsp. subtilis str. JH642
+  3.12	1	1	S3	1232554	                          Bacillus subtilis subsp. subtilis str. JH642 substr. AG174
+  6.25	2	2	S	227866	                    Bacillus tequilensis
+  3.12	1	1	S	1963032	                  Bacillus intestinalis
+ 28.12	9	0	F	186820	              Listeriaceae
+ 28.12	9	0	G	1637	                Listeria
+ 28.12	9	2	S	1639	                  Listeria monocytogenes
+  9.38	3	3	S1	1027396	                    Listeria monocytogenes str. Scott A
+  3.12	1	1	S1	930781	                    Listeria monocytogenes J1816
+  3.12	1	1	S1	882020	                    Listeria monocytogenes SLCC2479
+  3.12	1	1	S1	1126011	                    Listeria monocytogenes 07PF0776
+  3.12	1	1	S1	1288295	                    Listeria monocytogenes 6179
+ 12.50	4	0	F	90964	              Staphylococcaceae
+ 12.50	4	0	G	1279	                Staphylococcus
+ 12.50	4	2	S	1280	                  Staphylococcus aureus
+  6.25	2	2	S1	869816	                    Staphylococcus aureus subsp. aureus JKD6159
+ 15.62	5	0	O	186826	            Lactobacillales
+ 12.50	4	0	F	81852	              Enterococcaceae
+ 12.50	4	0	G	1350	                Enterococcus
+ 12.50	4	2	S	1351	                  Enterococcus faecalis
+  3.12	1	1	S1	1201292	                    Enterococcus faecalis ATCC 29212
+  3.12	1	1	S1	1206105	                    Enterococcus faecalis D32
+  3.12	1	0	F	33958	              Lactobacillaceae
+  3.12	1	0	G	2742598	                Limosilactobacillus
+  3.12	1	1	S	1613	                  Limosilactobacillus fermentum
+  9.38	3	0	P	1224	      Proteobacteria
+  9.38	3	0	C	1236	        Gammaproteobacteria
+  9.38	3	0	O	91347	          Enterobacterales
+  9.38	3	0	F	543	            Enterobacteriaceae
+  6.25	2	0	G	561	              Escherichia
+  6.25	2	0	S	562	                Escherichia coli
+  6.25	2	2	S1	83334	                  Escherichia coli O157:H7
+  3.12	1	0	G	590	              Salmonella
+  3.12	1	0	S	28901	                Salmonella enterica
+  3.12	1	0	S1	59201	                  Salmonella enterica subsp. enterica
+  3.12	1	1	S2	149539	                    Salmonella enterica subsp. enterica serovar Enteritidis

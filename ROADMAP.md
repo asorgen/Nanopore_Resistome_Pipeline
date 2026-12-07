@@ -55,6 +55,8 @@ carrying the resistance gene" is the question of interest.
 
 ## Open questions
 
+- **A smoke-test dataset that exercises the AMR stage.** The bundled 10,000-read Zymo D6300 subsample is an older R9.4.1 run (median Q9); under the pipeline's `--nano-hq` setting it assembles only ~0.3 Mb, and no ARGs are called. It demonstrates QC, taxonomy and the zero-ARG code path, but not a positive AMR call. A small public R10.4.1 dataset with a known plasmid-borne ARG would make the walkthrough notebook show the AMR stage end to end.
+
 - **Checkpoint handling for empty assemblies.** `assembled_samples()` filters out
   samples whose assembly produced no contigs above the length threshold. This is
   exercised by the low-biomass failure mode but has not yet been hit on real data;
