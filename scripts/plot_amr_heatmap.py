@@ -117,6 +117,21 @@ def main():
     matrix = pd.read_csv(args.matrix, sep="\t", index_col="gene")
     n_total = len(matrix.index)
 
+    # No ARG in any sample is a real result (merge_amr keeps zero-ARG samples as
+    # all-zero columns), but there is nothing to draw a heatmap of: write a labelled
+    # placeholder so the rule still produces its outputs.
+    if n_total == 0:
+        fig, ax = plt.subplots(figsize=(8, 3))
+        ax.axis("off")
+        ax.text(
+            0.5, 0.5,
+            f"No AMR genes detected by AMRFinder+ or RGI\nin {len(matrix.columns)} sample(s)",
+            ha="center", va="center", fontsize=12,
+        )
+        fig.savefig(args.png, dpi=300)
+        fig.savefig(args.svg)
+        return
+
     matrix = matrix[order_samples(matrix.columns)]
     matrix = select_genes(matrix, args.top_n)
 
